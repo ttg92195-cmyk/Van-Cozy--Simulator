@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/order_bubble.gd" id="1"]
+[ext_resource type="Texture2D" path="res://icons/bubble_bg.png" id="2"]
+
+[node name="OrderBubble" type="Node3D"]
+script = ExtResource("1")
+
+; Bubble အရွယ်အစား — လူခေါင်းအရွယ်လောက် (card 0.512m — အရင် ~2.0m ထက် ၄ ဆ သေး)
+; Bg        512px × 0.001   = 0.512m card
+; Icon      256px × 0.0008  = 0.205m (card အပေါ်ပိုင်း)
+; Name      font 72 × 0.001 = ~0.07m စာလုံးအမြင့် (icon အောက်)
+; Price     font 56 × 0.001 = ~0.055m စာလုံးအမြင့် (name အောက် — မထပ်အောင် gap ~0.09)
+; Msg       font 64 × 0.001 = ~0.064m (card အလယ်)
+
+[node name="Bg" type="Sprite3D" parent="."]
+modulate = Color(1, 1, 1, 0.92)
+pixel_size = 0.001
+billboard = 1
+texture = ExtResource("2")
+render_priority = 0
+
+[node name="Icon" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0.01)
+pixel_size = 0.0008
+billboard = 1
+render_priority = 1
+
+[node name="Name" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0.02)
+modulate = Color(0.12, 0.1, 0.08, 1)
+billboard = 1
+pixel_size = 0.001
+font_size = 72
+outline_size = 10
+text = "Food"
+render_priority = 2
+
+[node name="Price" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.115, 0.02)
+modulate = Color(0.75, 0.55, 0.1, 1)
+billboard = 1
+pixel_size = 0.001
+font_size = 56
+outline_size = 8
+text = "0 Ks"
+render_priority = 2
+
+[node name="Msg" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+visible = false
+modulate = Color(0.2, 0.7, 0.25, 1)
+billboard = 1
+pixel_size = 0.001
+font_size = 64
+outline_size = 10
+text = "Thank you!"
+render_priority = 2

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://btwn1shot1p1"]
+
+[ext_resource type="Script" path="res://probe_town1_shots.gd" id="1"]
+
+[node name="ProbeTown1Shots" type="Node3D"]
+script = ExtResource("1")

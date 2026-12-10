@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/cup_item.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/cup.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.09, 0.08, 0.12)
+
+[sub_resource type="PhysicsMaterial" id="s2"]
+friction = 1.0
+bounce = 0.1
+
+[sub_resource type="StandardMaterial3D" id="m_coffee"]
+albedo_color = Color(0.32, 0.18, 0.09, 1)
+roughness = 0.25
+
+[node name="ItemCup" type="RigidBody3D"]
+script = ExtResource("1")
+item_name = "ခွက်အလွတ်"
+physics_material_override = SubResource("s2")
+continuous_cd = true
+
+[node name="Model" parent="." instance=ExtResource("2")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, -0.04, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("s1")
+
+[node name="CoffeeFill" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 0.002, -0.012)
+radius = 0.032
+height = 0.052
+material = SubResource("m_coffee")
+visible = false
+

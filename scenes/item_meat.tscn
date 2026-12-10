@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/cookable.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="s0"]
+albedo_color = Color(0.88, 0.3, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="s1"]
+albedo_color = Color(0.92, 0.88, 0.82, 1)
+
+[sub_resource type="BoxMesh" id="s2"]
+size = Vector3(0.145, 0.02, 0.03)
+material = SubResource("s1")
+
+[sub_resource type="StandardMaterial3D" id="s3"]
+albedo_color = Color(0.92, 0.88, 0.82, 1)
+
+[sub_resource type="BoxMesh" id="s4"]
+size = Vector3(0.145, 0.02, 0.03)
+material = SubResource("s3")
+
+[sub_resource type="BoxShape3D" id="s5"]
+size = Vector3(0.14, 0.06, 0.1)
+
+[sub_resource type="PhysicsMaterial" id="s6"]
+friction = 1.0
+bounce = 0.1
+
+[node name="ItemMeat" type="RigidBody3D"]
+script = ExtResource("1")
+item_name = "Raw Meat"
+physics_material_override = SubResource("s6")
+continuous_cd = true
+
+[node name="Mesh" type="CSGBox3D" parent="."]
+size = Vector3(0.14, 0.06, 0.1)
+material = SubResource("s0")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Part0" type="MeshInstance3D" parent="Decor"]
+position = Vector3(0, 0.012, -0.025)
+mesh = SubResource("s2")
+
+[node name="Part1" type="MeshInstance3D" parent="Decor"]
+position = Vector3(0, 0.012, 0.03)
+mesh = SubResource("s4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("s5")

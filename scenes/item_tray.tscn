@@ -1,0 +1,72 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/pickable.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="s0"]
+albedo_color = Color(0.45, 0.3, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="s1"]
+albedo_color = Color(0.4, 0.26, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="s2"]
+size = Vector3(0.4, 0.045, 0.02)
+material = SubResource("s1")
+
+[sub_resource type="StandardMaterial3D" id="s3"]
+albedo_color = Color(0.4, 0.26, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="s4"]
+size = Vector3(0.4, 0.045, 0.02)
+material = SubResource("s3")
+
+[sub_resource type="StandardMaterial3D" id="s5"]
+albedo_color = Color(0.4, 0.26, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="s6"]
+size = Vector3(0.02, 0.045, 0.26)
+material = SubResource("s5")
+
+[sub_resource type="StandardMaterial3D" id="s7"]
+albedo_color = Color(0.4, 0.26, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="s8"]
+size = Vector3(0.02, 0.045, 0.26)
+material = SubResource("s7")
+
+[sub_resource type="BoxShape3D" id="s9"]
+size = Vector3(0.4, 0.08, 0.3)
+
+[sub_resource type="PhysicsMaterial" id="s10"]
+friction = 1.0
+bounce = 0.1
+
+[node name="ItemTray" type="RigidBody3D"]
+script = ExtResource("1")
+item_name = "Tray"
+physics_material_override = SubResource("s10")
+continuous_cd = true
+
+[node name="Mesh" type="CSGBox3D" parent="."]
+size = Vector3(0.4, 0.03, 0.3)
+material = SubResource("s0")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Part0" type="MeshInstance3D" parent="Decor"]
+position = Vector3(0, 0.02, -0.14)
+mesh = SubResource("s2")
+
+[node name="Part1" type="MeshInstance3D" parent="Decor"]
+position = Vector3(0, 0.02, 0.14)
+mesh = SubResource("s4")
+
+[node name="Part2" type="MeshInstance3D" parent="Decor"]
+position = Vector3(-0.19, 0.02, 0)
+mesh = SubResource("s6")
+
+[node name="Part3" type="MeshInstance3D" parent="Decor"]
+position = Vector3(0.19, 0.02, 0)
+mesh = SubResource("s8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("s9")

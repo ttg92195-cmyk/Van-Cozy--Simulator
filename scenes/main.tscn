@@ -1,0 +1,3201 @@
+[gd_scene load_steps=114 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/item_plate.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/item_cup.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/item_bowl.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/item_tray.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/item_meat.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/stove.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/customer_manager.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/economy.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/shop_hud.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/story.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/supply.gd" id="26"]
+[ext_resource type="PackedScene" path="res://assets/models/doorway.glb" id="12"]
+[ext_resource type="PackedScene" path="res://assets/models/shop-chair.glb" id="15"]
+[ext_resource type="PackedScene" path="res://assets/models/shop-table.glb" id="45"]
+[ext_resource type="PackedScene" path="res://assets/models/city-kit-nyc.glb" id="46"]
+[ext_resource type="PackedScene" path="res://assets/models/kitchenStove.glb" id="16"]
+[ext_resource type="Texture2D" path="res://assets/textures/counter_walnut.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_wood.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_wood_norm.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/textures/seat_concrete.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/textures/seat_concrete_norm.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/textures/kitchen_tile.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/textures/kitchen_tile_norm.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/textures/ext_plaster.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/textures/ext_plaster_norm.png" id="36"]
+[ext_resource type="Script" path="res://scripts/fridge.gd" id="201"]
+[ext_resource type="Script" path="res://scripts/coffee_machine.gd" id="202"]
+[ext_resource type="AudioStream" path="res://assets/sounds/pour.wav" id="208"]
+[ext_resource type="AudioStream" path="res://assets/sounds/door.wav" id="209"]
+[ext_resource type="AudioStream" path="res://assets/sounds/fridge.wav" id="210"]
+[ext_resource type="PackedScene" path="res://assets/models/refrigerator_hd.glb" id="211"]
+[ext_resource type="Texture2D" path="res://assets/textures/steel_brushed.png" id="212"]
+[ext_resource type="PackedScene" path="res://assets/models/door_hd.glb" id="213"]
+[ext_resource type="PackedScene" path="res://assets/models/shop-counter.glb" id="214"]
+[ext_resource type="PackedScene" path="res://assets/models/coffee-machine.glb" id="215"]
+[ext_resource type="PackedScene" path="res://assets/models/kitchen-counter.glb" id="216"]
+[ext_resource type="PackedScene" path="res://assets/models/range-hood.glb" id="217"]
+[ext_resource type="PackedScene" path="res://assets/models/kitchen-sink.glb" id="218"]
+[ext_resource type="PackedScene" path="res://assets/models/cash-register.glb" id="219"]
+[ext_resource type="PackedScene" path="res://assets/models/cake-stand.glb" id="220"]
+[ext_resource type="PackedScene" path="res://assets/models/vase.glb" id="221"]
+[ext_resource type="PackedScene" path="res://assets/models/bar-counter.glb" id="222"]
+[ext_resource type="PackedScene" path="res://assets/models/bar-stool.glb" id="223"]
+[ext_resource type="PackedScene" path="res://assets/models/kitchen-island.glb" id="224"]
+[ext_resource type="PackedScene" path="res://assets/models/dish-rack.glb" id="225"]
+[ext_resource type="PackedScene" path="res://assets/models/ceiling-lamp.glb" id="226"]
+[ext_resource type="PackedScene" path="res://assets/models/wall-clock.glb" id="227"]
+[ext_resource type="PackedScene" path="res://assets/models/picture-frame.glb" id="228"]
+[ext_resource type="PackedScene" path="res://assets/models/wall-art.glb" id="229"]
+[ext_resource type="PackedScene" path="res://assets/models/table-lamp.glb" id="230"]
+[ext_resource type="PackedScene" path="res://assets/models/floor-lamp.glb" id="231"]
+[ext_resource type="PackedScene" path="res://assets/models/flower-pot.glb" id="232"]
+[ext_resource type="PackedScene" path="res://assets/models/dining-chair.glb" id="234"]
+[ext_resource type="PackedScene" path="res://assets/models/awning.glb" id="235"]
+[ext_resource type="PackedScene" path="res://assets/models/ceiling-fan.glb" id="236"]
+[ext_resource type="PackedScene" path="res://assets/models/microwave.glb" id="237"]
+[ext_resource type="PackedScene" path="res://assets/models/toaster.glb" id="238"]
+[ext_resource type="Script" path="res://scripts/fan_spin.gd" id="239"]
+[ext_resource type="Script" path="res://scripts/van_mode.gd" id="vm1"]
+[ext_resource type="Script" path="res://scripts/van_city.gd" id="vm2"]
+[ext_resource type="Script" path="res://scripts/camper_van.gd" id="vm3"]
+[ext_resource type="Script" path="res://scripts/van_world.gd" id="vw1"]
+[ext_resource type="Script" path="res://scripts/van_ui.gd" id="vm4"]
+[ext_resource type="Shader" path="res://shaders/anime_sky.gdshader" id="asky1"]
+[ext_resource type="Script" path="res://scripts/day_night.gd" id="dn1"]
+[ext_resource type="Script" path="res://scripts/env_props.gd" id="envp1"]
+[ext_resource type="Script" path="res://scripts/ambient_npcs.gd" id="anpc1"]
+
+[sub_resource type="FastNoiseLite" id="noise_hor"]
+frequency = 0.009
+fractal_octaves = 3
+
+[sub_resource type="FastNoiseLite" id="noise_top"]
+seed = 42
+frequency = 0.013
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="ntex_hor"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("noise_hor")
+
+[sub_resource type="NoiseTexture2D" id="ntex_top"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("noise_top")
+
+[sub_resource type="ShaderMaterial" id="sky_anime_mat"]
+render_priority = 0
+shader = ExtResource("asky1")
+shader_parameter/cloud_hor_tex = SubResource("ntex_hor")
+shader_parameter/cloud_top_tex = SubResource("ntex_top")
+shader_parameter/clouds_power = 2.2
+shader_parameter/cloud_edges = 0.72
+shader_parameter/cloud_hor_start = 0.3
+shader_parameter/cloud_hor_end = 0.46
+shader_parameter/sun_softness = 0.25
+shader_parameter/cloud_top_start = 0.55
+shader_parameter/cloud_top_end = 0.68
+
+[sub_resource type="Sky" id="sky"]
+radiance_size = 1
+sky_material = SubResource("sky_anime_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.9, 0.78, 1)
+ambient_light_energy = 0.28
+
+[sub_resource type="StandardMaterial3D" id="m_ground"]
+albedo_color = Color(0.4, 0.52, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_floor"]
+albedo_color = Color(1.000, 1.000, 1.000, 1)
+albedo_texture = ExtResource("19")
+uv1_triplanar = true
+uv1_scale = Vector3(1, 1, 1)
+roughness = 0.75
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("21")
+
+[sub_resource type="StandardMaterial3D" id="m_wall"]
+albedo_color = Color(1.000, 1.000, 1.000, 1)
+albedo_texture = ExtResource("31")
+uv1_triplanar = true
+uv1_scale = Vector3(0.75, 0.75, 0.75)
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("32")
+
+[sub_resource type="StandardMaterial3D" id="m_tile"]
+albedo_color = Color(1.000, 1.000, 1.000, 1)
+albedo_texture = ExtResource("33")
+uv1_triplanar = true
+uv1_scale = Vector3(1, 1, 1)
+roughness = 0.25
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("34")
+
+[sub_resource type="StandardMaterial3D" id="m_ext"]
+albedo_color = Color(0.840, 0.830, 0.820, 1)
+albedo_texture = ExtResource("35")
+uv1_triplanar = true
+uv1_scale = Vector3(0.75, 0.75, 0.75)
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = ExtResource("36")
+
+[sub_resource type="StandardMaterial3D" id="m_trim"]
+albedo_color = Color(0.42, 0.3, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_counter"]
+albedo_color = Color(0.48, 0.34, 0.23, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_ctop"]
+albedo_color = Color(0.82, 0.8, 0.75, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_cabmint"]
+albedo_color = Color(0.72, 0.87, 0.7, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="m_woodtop"]
+albedo_color = Color(0.78, 0.56, 0.35, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m_kitchen"]
+albedo_color = Color(1.000, 1.000, 1.000, 1)
+albedo_texture = ExtResource("17")
+uv1_scale = Vector3(3, 1, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="m_stove"]
+albedo_color = Color(0.32, 0.32, 0.35, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_fridge"]
+albedo_color = Color(0.86, 0.87, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_red"]
+albedo_color = Color(0.85, 0.22, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_mach"]
+albedo_color = Color(0.42, 0.44, 0.48, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_table"]
+albedo_color = Color(0.55, 0.4, 0.27, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_chair"]
+albedo_color = Color(0.45, 0.32, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_pos"]
+albedo_color = Color(0.16, 0.16, 0.19, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_menu"]
+albedo_color = Color(0.12, 0.24, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_ceiling"]
+albedo_color = Color(0.92, 0.9, 0.86, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_road"]
+albedo_color = Color(0.2, 0.21, 0.23, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_side"]
+albedo_color = Color(0.62, 0.61, 0.58, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_mark"]
+albedo_color = Color(0.85, 0.85, 0.82, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_bldA"]
+albedo_color = Color(0.78, 0.63, 0.47, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_bldB"]
+albedo_color = Color(0.45, 0.62, 0.58, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_win"]
+albedo_color = Color(0.16, 0.27, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_awnA"]
+albedo_color = Color(0.72, 0.2, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_awnB"]
+albedo_color = Color(0.2, 0.52, 0.32, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_trunk"]
+albedo_color = Color(0.38, 0.26, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_leaf"]
+albedo_color = Color(0.3, 0.55, 0.26, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_gravel"]
+albedo_color = Color(0.62, 0.58, 0.52, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_pole"]
+albedo_color = Color(0.3, 0.31, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_door"]
+albedo_color = Color(1.000, 1.000, 1.000, 1)
+albedo_texture = ExtResource("17")
+uv1_scale = Vector3(3, 1, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="m_sign"]
+albedo_color = Color(0.9, 0.88, 0.82, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_potclay"]
+albedo_color = Color(0.72, 0.32, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_mach"]
+albedo_color = Color(0.84, 0.86, 0.9, 1)
+albedo_texture = ExtResource("212")
+metallic = 0.45
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="m_glass"]
+albedo_color = Color(0.68, 0.82, 0.9, 1)
+metallic = 0.3
+roughness = 0.12
+
+[sub_resource type="StandardMaterial3D" id="m_steel"]
+albedo_color = Color(0.62, 0.65, 0.7, 1)
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="m_pot"]
+albedo_color = Color(0.24, 0.25, 0.28, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="m_cloth"]
+albedo_color = Color(0.93, 0.91, 0.86, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_cushion"]
+albedo_color = Color(0.55, 0.16, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_screen"]
+albedo_color = Color(0.16, 0.28, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_bottle1"]
+albedo_color = Color(0.2, 0.55, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_bottle2"]
+albedo_color = Color(0.6, 0.2, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_bottle3"]
+albedo_color = Color(0.7, 0.5, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_lamp"]
+albedo_color = Color(0.13, 0.3, 0.22, 1)
+metallic = 0.2
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="m_bulb"]
+albedo_color = Color(1, 0.95, 0.85, 1)
+emission_enabled = true
+emission = Color(1, 0.82, 0.55, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CylinderMesh" id="mesh_knob"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.035
+material = SubResource("m_pos")
+
+[sub_resource type="CylinderMesh" id="mesh_pot_rim"]
+top_radius = 0.27
+bottom_radius = 0.25
+height = 0.06
+material = SubResource("m_steel")
+
+[sub_resource type="BoxMesh" id="mesh_pot_handle"]
+size = Vector3(0.14, 0.03, 0.05)
+material = SubResource("m_steel")
+
+[sub_resource type="CylinderMesh" id="mesh_bottle"]
+top_radius = 0.04
+bottom_radius = 0.05
+height = 0.22
+
+[sub_resource type="CylinderMesh" id="mesh_potsmall"]
+top_radius = 0.08
+bottom_radius = 0.09
+height = 0.11
+
+[sub_resource type="CylinderMesh" id="mesh_stoolleg"]
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="mesh_lamp_cord"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.45
+material = SubResource("m_steel")
+
+[sub_resource type="CylinderMesh" id="mesh_lamp_shade"]
+top_radius = 0.06
+bottom_radius = 0.24
+height = 0.2
+material = SubResource("m_lamp")
+
+[sub_resource type="SphereMesh" id="mesh_bulb"]
+radius = 0.055
+height = 0.11
+material = SubResource("m_bulb")
+
+[sub_resource type="BoxMesh" id="mesh_dash"]
+size = Vector3(1.4, 0.005, 0.16)
+material = SubResource("m_mark")
+
+[sub_resource type="BoxMesh" id="mesh_park"]
+size = Vector3(5.5, 0.005, 0.14)
+material = SubResource("m_mark")
+
+[sub_resource type="BoxShape3D" id="area_shape"]
+size = Vector3(0.55, 0.3, 0.55)
+
+[sub_resource type="BoxShape3D" id="door_coll_shape"]
+size = Vector3(1.06, 2.12, 0.06)
+
+[sub_resource type="BoxShape3D" id="counter_coll_shape"]
+size = Vector3(0.75, 1.08, 2.8)
+
+[sub_resource type="BoxMesh" id="bar_bg_mesh"]
+size = Vector3(0.55, 0.06, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="m_bar_bg"]
+albedo_color = Color(0.15, 0.15, 0.17, 1)
+
+[sub_resource type="BoxMesh" id="bar_fill_mesh"]
+size = Vector3(0.51, 0.04, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="m_bar_fill"]
+albedo_color = Color(0.3, 0.85, 0.35, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("vm1")
+
+[node name="EnvProps" type="Node3D" parent="."]
+script = ExtResource("envp1")
+
+[node name="AmbientNPCs" type="Node3D" parent="."]
+script = ExtResource("anpc1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="DayNight" type="Node" parent="."]
+script = ExtResource("dn1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, -0.4, 0)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.15
+shadow_enabled = true
+shadow_bias = 0.20
+shadow_normal_bias = 2.2
+shadow_blur = 6.0
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 16.0
+
+[node name="Ground" type="CSGBox3D" parent="."]
+visible = false
+process_mode = 4
+position = Vector3(0, -0.1, -22)
+size = Vector3(90, 0.1, 88)
+material = SubResource("m_ground")
+use_collision = true
+
+[node name="Shop" type="Node3D" parent="."]
+visible = false
+process_mode = 4
+
+[node name="Floor" type="CSGBox3D" parent="Shop"]
+position = Vector3(0, -0.1, -2)
+size = Vector3(12.4, 0.2, 10.4)
+material = SubResource("m_floor")
+use_collision = true
+
+[node name="WallBack" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3, 1.5, -7.05)
+size = Vector3(6.4, 3, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallBackK" type="CSGBox3D" parent="Shop"]
+position = Vector3(2.1, 1.5, -7.05)
+size = Vector3(3.8, 3, 0.1)
+material = SubResource("m_tile")
+use_collision = true
+
+[node name="WallBackR" type="CSGBox3D" parent="Shop"]
+position = Vector3(5.1, 1.5, -7.05)
+size = Vector3(2.2, 3, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallBackOut" type="CSGBox3D" parent="Shop"]
+position = Vector3(0, 1.5, -7.15)
+size = Vector3(12.4, 3, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallLeft" type="CSGBox3D" parent="Shop"]
+position = Vector3(-6.05, 1.5, -2)
+size = Vector3(0.1, 3, 10.4)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallLeftOut" type="CSGBox3D" parent="Shop"]
+position = Vector3(-6.15, 1.5, -2)
+size = Vector3(0.1, 3, 10.4)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallRight" type="CSGBox3D" parent="Shop"]
+position = Vector3(6.05, 1.5, -2)
+size = Vector3(0.1, 3, 10.4)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallRightOut" type="CSGBox3D" parent="Shop"]
+position = Vector3(6.15, 1.5, -2)
+size = Vector3(0.1, 3, 10.4)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallFrontColW" type="CSGBox3D" parent="Shop"]
+position = Vector3(-5.05, 1.5, 3.05)
+size = Vector3(2.3, 3, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallFrontColWOut" type="CSGBox3D" parent="Shop"]
+position = Vector3(-5.05, 1.5, 3.15)
+size = Vector3(2.3, 3, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallFrontColM" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.6, 1.5, 3.05)
+size = Vector3(1.4, 3, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallFrontColMOut" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.6, 1.5, 3.15)
+size = Vector3(1.4, 3, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallFrontColE" type="CSGBox3D" parent="Shop"]
+position = Vector3(1.3, 1.5, 3.05)
+size = Vector3(1.2, 3, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallFrontColEOut" type="CSGBox3D" parent="Shop"]
+position = Vector3(1.3, 1.5, 3.15)
+size = Vector3(1.2, 3, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallFrontSill1" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.1, 0.45, 3.05)
+size = Vector3(1.6, 0.9, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallFrontSill1Out" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.1, 0.45, 3.15)
+size = Vector3(1.6, 0.9, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallFrontSill2" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.1, 0.45, 3.05)
+size = Vector3(1.6, 0.9, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallFrontSill2Out" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.1, 0.45, 3.15)
+size = Vector3(1.6, 0.9, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallFrontHdr1" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.1, 2.6, 3.05)
+size = Vector3(1.6, 0.8, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallFrontHdr1Out" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.1, 2.6, 3.15)
+size = Vector3(1.6, 0.8, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallFrontHdr2" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.1, 2.6, 3.05)
+size = Vector3(1.6, 0.8, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallFrontHdr2Out" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.1, 2.6, 3.15)
+size = Vector3(1.6, 0.8, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="GlassWin1" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.1, 1.55, 3.1)
+size = Vector3(1.6, 1.3, 0.04)
+material = SubResource("m_glass")
+use_collision = true
+
+[node name="GlassWin2" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.1, 1.55, 3.1)
+size = Vector3(1.6, 1.3, 0.04)
+material = SubResource("m_glass")
+use_collision = true
+
+[node name="WallFrontRight" type="CSGBox3D" parent="Shop"]
+position = Vector3(4.65, 1.5, 3.05)
+size = Vector3(3.1, 3, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallFrontRightOut" type="CSGBox3D" parent="Shop"]
+position = Vector3(4.65, 1.5, 3.15)
+size = Vector3(3.1, 3, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="WallFrontHeader" type="CSGBox3D" parent="Shop"]
+position = Vector3(2.5, 2.6, 3.05)
+size = Vector3(1.2, 0.8, 0.1)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="WallFrontHeaderOut" type="CSGBox3D" parent="Shop"]
+position = Vector3(2.5, 2.6, 3.15)
+size = Vector3(1.2, 0.8, 0.1)
+material = SubResource("m_ext")
+use_collision = true
+
+[node name="KitchenCounter" type="CSGBox3D" parent="Shop"]
+position = Vector3(3.5, 0.42, -6.6)
+size = Vector3(1, 0.84, 0.8)
+material = SubResource("m_cabmint")
+use_collision = true
+
+[node name="KitchenTop" type="CSGBox3D" parent="Shop"]
+position = Vector3(3.5, 0.88, -6.6)
+size = Vector3(1.1, 0.08, 1)
+material = SubResource("m_woodtop")
+use_collision = true
+
+[node name="CounterGLB1" parent="Shop" instance=ExtResource("216")]
+position = Vector3(0.85, 0, -6.6)
+
+[node name="CounterGLB2" parent="Shop" instance=ExtResource("216")]
+position = Vector3(1.72, 0, -6.6)
+
+[node name="CounterGLB3" parent="Shop" instance=ExtResource("216")]
+position = Vector3(2.59, 0, -6.6)
+
+[node name="CounterColl" type="CSGBox3D" parent="Shop"]
+position = Vector3(1.72, 0.45, -6.6)
+size = Vector3(2.56, 0.9, 0.7)
+material = SubResource("m_ctop")
+use_collision = true
+visible = false
+metadata/coll_only = true
+
+[node name="Stove" type="CSGBox3D" parent="Shop"]
+position = Vector3(4.35, 0.45, -6.6)
+size = Vector3(0.9, 0.9, 0.8)
+material = SubResource("m_stove")
+use_collision = true
+visible = false
+
+[node name="StovePanel" type="CSGBox3D" parent="Shop"]
+position = Vector3(4.35, 0.93, -6.6)
+size = Vector3(0.9, 0.06, 0.7)
+material = SubResource("m_steel")
+visible = false
+
+[node name="WallShelf" type="CSGBox3D" parent="Shop"]
+position = Vector3(2.1, 2, -6.85)
+size = Vector3(3.6, 0.06, 0.4)
+material = SubResource("m_kitchen")
+use_collision = true
+
+[node name="CaseBase" type="CSGBox3D" parent="Shop"]
+position = Vector3(5.5, 0.375, 1.75)
+size = Vector3(1, 0.75, 0.6)
+material = SubResource("m_ctop")
+use_collision = true
+
+[node name="CaseGlass" type="CSGBox3D" parent="Shop"]
+position = Vector3(5.5, 0.95, 1.75)
+size = Vector3(0.9, 0.4, 0.5)
+material = SubResource("m_glass")
+use_collision = true
+
+[node name="CaseTop" type="CSGBox3D" parent="Shop"]
+position = Vector3(5.5, 1.175, 1.75)
+size = Vector3(1, 0.05, 0.6)
+material = SubResource("m_ctop")
+use_collision = true
+
+[node name="Cupboard" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.3, 1, -6.75)
+size = Vector3(0.9, 2, 0.55)
+material = SubResource("m_kitchen")
+use_collision = true
+
+[node name="ShelfW2" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.3, 2, -6.85)
+size = Vector3(1, 0.06, 0.4)
+material = SubResource("m_kitchen")
+use_collision = true
+
+[node name="PrepWallE1" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2, 1.405, -6.175)
+size = Vector3(0.15, 2.81, 1.75)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="PrepWallE2" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2, 1.405, -3.65)
+size = Vector3(0.15, 2.81, 1.3)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="PrepWallS" type="CSGBox3D" parent="Shop"]
+position = Vector3(-4, 1.405, -3)
+size = Vector3(4, 2.81, 0.15)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="BarBase" type="CSGBox3D" parent="Shop"]
+position = Vector3(3.4, 0.525, -2.5)
+size = Vector3(3.6, 1.05, 0.6)
+material = SubResource("m_kitchen")
+use_collision = true
+
+[node name="BarTop" type="CSGBox3D" parent="Shop"]
+position = Vector3(3.4, 1.09, -2.5)
+size = Vector3(3.7, 0.08, 0.7)
+material = SubResource("m_ctop")
+use_collision = true
+
+[node name="Beam1" type="CSGBox3D" parent="Shop"]
+position = Vector3(0, 2.72, -4.6)
+size = Vector3(12, 0.12, 0.18)
+material = SubResource("m_kitchen")
+use_collision = true
+
+[node name="Beam2" type="CSGBox3D" parent="Shop"]
+position = Vector3(0, 2.72, -1.8)
+size = Vector3(12, 0.12, 0.18)
+material = SubResource("m_kitchen")
+use_collision = true
+
+[node name="Beam3" type="CSGBox3D" parent="Shop"]
+position = Vector3(0, 2.72, 1.9)
+size = Vector3(12, 0.12, 0.18)
+material = SubResource("m_kitchen")
+use_collision = true
+
+[node name="Art1" type="CSGBox3D" parent="Shop"]
+position = Vector3(-5.98, 1.7, -0.6)
+size = Vector3(0.03, 0.7, 1)
+material = SubResource("m_menu")
+use_collision = true
+
+[node name="Art2" type="CSGBox3D" parent="Shop"]
+position = Vector3(-5.98, 1.7, 1.2)
+size = Vector3(0.03, 0.7, 1)
+material = SubResource("m_menu")
+use_collision = true
+
+[node name="HoodBody" type="CSGBox3D" parent="Shop"]
+visible = false
+position = Vector3(4.35, 2, -6.6)
+size = Vector3(0.85, 0.22, 0.62)
+material = SubResource("m_steel")
+use_collision = true
+
+[node name="HoodChimney" type="CSGBox3D" parent="Shop"]
+visible = false
+position = Vector3(4.35, 2.4, -6.6)
+size = Vector3(0.28, 0.6, 0.28)
+material = SubResource("m_steel")
+use_collision = true
+
+[node name="CommTop" type="CSGBox3D" parent="Shop"]
+visible = false
+position = Vector3(-0.5, 0.75, -2.2)
+size = Vector3(1.3, 0.06, 0.75)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="CommLegW" type="CSGBox3D" parent="Shop"]
+visible = false
+position = Vector3(-1.05, 0.36, -2.2)
+size = Vector3(0.08, 0.72, 0.65)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="CommLegE" type="CSGBox3D" parent="Shop"]
+visible = false
+position = Vector3(0.05, 0.36, -2.2)
+size = Vector3(0.08, 0.72, 0.65)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="DoorPath" type="CSGBox3D" parent="Shop"]
+position = Vector3(2.5, -0.095, 4.65)
+size = Vector3(2.4, 0.2, 2.9)
+material = SubResource("m_ctop")
+use_collision = true
+
+[node name="Ceiling" type="CSGBox3D" parent="Shop"]
+position = Vector3(0, 2.91, -2)
+size = Vector3(12.4, 0.2, 10.4)
+material = SubResource("m_ceiling")
+use_collision = true
+
+[node name="Roof" type="CSGBox3D" parent="Shop"]
+position = Vector3(0, 3.0825, -2)
+size = Vector3(13.4, 0.535, 11.4)
+material = SubResource("m_ceiling")
+use_collision = true
+
+[node name="OccBL" type="CSGBox3D" parent="Shop"]
+position = Vector3(-6.08, 0.9, -6.9)
+size = Vector3(0.14, 1.4, 0.8)
+material = SubResource("m_wall")
+use_collision = true
+
+[node name="POSCounter" type="Node3D" parent="Shop"]
+position = Vector3(-4.9, 0, 0.2)
+
+[node name="CounterBody" type="CSGBox3D" parent="Shop/POSCounter"]
+position = Vector3(0, 0.5, 0)
+size = Vector3(0.7, 1, 2.6)
+material = SubResource("m_counter")
+visible = false
+
+[node name="CounterTop" type="CSGBox3D" parent="Shop/POSCounter"]
+position = Vector3(0, 1.04, 0)
+size = Vector3(0.9, 0.08, 2.8)
+material = SubResource("m_ctop")
+visible = false
+
+[node name="PosMachine" type="CSGBox3D" parent="Shop/POSCounter"]
+visible = false
+position = Vector3(0, 1.11, 1.05)
+size = Vector3(0.35, 0.06, 0.28)
+material = SubResource("m_pos")
+use_collision = true
+
+[node name="PosScreen" type="CSGBox3D" parent="Shop/POSCounter"]
+visible = false
+position = Vector3(0, 1.25, 1.02)
+size = Vector3(0.3, 0.22, 0.04)
+material = SubResource("m_pos")
+use_collision = true
+
+[node name="PosScreenFace" type="CSGBox3D" parent="Shop/POSCounter"]
+visible = false
+position = Vector3(0, 1.25, 1.045)
+size = Vector3(0.26, 0.19, 0.012)
+material = SubResource("m_screen")
+use_collision = true
+
+[node name="PosKeypad" type="CSGBox3D" parent="Shop/POSCounter"]
+visible = false
+position = Vector3(0, 1.095, 1.16)
+size = Vector3(0.28, 0.03, 0.16)
+material = SubResource("m_pos")
+use_collision = true
+
+[node name="CashTray" type="CSGBox3D" parent="Shop/POSCounter"]
+visible = false
+position = Vector3(0, 1.14, 0.5)
+size = Vector3(0.5, 0.12, 0.4)
+material = SubResource("m_pos")
+use_collision = true
+
+[node name="CounterModel" parent="Shop/POSCounter" instance=ExtResource("214")]
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.4, 1.1368, 1)
+
+[node name="CounterColl" type="StaticBody3D" parent="Shop/POSCounter"]
+position = Vector3(0, 0.54, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Shop/POSCounter/CounterColl"]
+shape = SubResource("counter_coll_shape")
+
+[node name="MenuBoard" type="CSGBox3D" parent="Shop/POSCounter"]
+position = Vector3(-1.07, 2.45, 0)
+rotation = Vector3(0, -1.5708, 0)
+size = Vector3(1.8, 0.7, 0.06)
+material = SubResource("m_menu")
+use_collision = true
+
+[node name="PartZone" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.6, 1.1, -1.8)
+size = Vector3(0.15, 2.2, 0.5)
+material = SubResource("m_wall")
+visible = false
+
+[node name="ShelfE" type="CSGBox3D" parent="Shop"]
+position = Vector3(2.7, 2, -2.75)
+size = Vector3(1.5, 0.06, 0.4)
+material = SubResource("m_kitchen")
+visible = false
+
+[node name="PotS1" type="MeshInstance3D" parent="Shop"]
+position = Vector3(2.25, 2.11, -2.75)
+visible = false
+mesh = SubResource("mesh_potsmall")
+material_override = SubResource("m_pot")
+
+[node name="PotS2" type="MeshInstance3D" parent="Shop"]
+position = Vector3(2.6, 2.11, -2.75)
+visible = false
+mesh = SubResource("mesh_potsmall")
+material_override = SubResource("m_pot")
+
+[node name="PotS3" type="MeshInstance3D" parent="Shop"]
+position = Vector3(2.95, 2.11, -2.75)
+visible = false
+mesh = SubResource("mesh_potsmall")
+material_override = SubResource("m_pot")
+
+[node name="Stove_Model" parent="Shop" instance=ExtResource("16")]
+position = Vector3(3.9, 0, -6.2)
+scale = Vector3(2.093, 2.0, 1.778)
+
+[node name="Bottle1" type="MeshInstance3D" parent="Shop"]
+position = Vector3(1.3, 2.14, -6.85)
+mesh = SubResource("mesh_bottle")
+material_override = SubResource("m_bottle1")
+
+[node name="Bottle2" type="MeshInstance3D" parent="Shop"]
+position = Vector3(1.6, 2.14, -6.85)
+mesh = SubResource("mesh_bottle")
+material_override = SubResource("m_bottle2")
+
+[node name="Bottle3" type="MeshInstance3D" parent="Shop"]
+position = Vector3(1.9, 2.14, -6.85)
+mesh = SubResource("mesh_bottle")
+material_override = SubResource("m_bottle3")
+
+[node name="Lamps" type="Node3D" parent="Shop"]
+
+[node name="LampDining" type="Node3D" parent="Shop/Lamps"]
+position = Vector3(-2.5, 0, 0)
+
+[node name="Cord" type="MeshInstance3D" parent="Shop/Lamps/LampDining"]
+visible = false
+position = Vector3(0, 2.775, 0)
+mesh = SubResource("mesh_lamp_cord")
+
+[node name="Shade" type="MeshInstance3D" parent="Shop/Lamps/LampDining"]
+visible = false
+position = Vector3(0, 2.45, 0)
+mesh = SubResource("mesh_lamp_shade")
+
+[node name="Bulb" type="MeshInstance3D" parent="Shop/Lamps/LampDining"]
+position = Vector3(0, 2.4, 0)
+mesh = SubResource("mesh_bulb")
+
+[node name="Light" type="OmniLight3D" parent="Shop/Lamps/LampDining"]
+position = Vector3(0, 2.35, 0)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 2.0
+omni_range = 7.0
+shadow_enabled = true
+shadow_bias = 0.3
+shadow_normal_bias = 2.5
+
+[node name="LampKitchen" type="Node3D" parent="Shop/Lamps"]
+position = Vector3(2.5, 0, -5)
+
+[node name="Cord" type="MeshInstance3D" parent="Shop/Lamps/LampKitchen"]
+visible = false
+position = Vector3(0, 2.775, 0)
+mesh = SubResource("mesh_lamp_cord")
+
+[node name="Shade" type="MeshInstance3D" parent="Shop/Lamps/LampKitchen"]
+visible = false
+position = Vector3(0, 2.45, 0)
+mesh = SubResource("mesh_lamp_shade")
+
+[node name="Bulb" type="MeshInstance3D" parent="Shop/Lamps/LampKitchen"]
+position = Vector3(0, 2.4, 0)
+mesh = SubResource("mesh_bulb")
+
+[node name="Light" type="OmniLight3D" parent="Shop/Lamps/LampKitchen"]
+position = Vector3(0, 2.35, 0)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 2.0
+omni_range = 7.0
+shadow_enabled = true
+shadow_bias = 0.3
+shadow_normal_bias = 2.5
+
+[node name="LampCounter" type="Node3D" parent="Shop/Lamps"]
+position = Vector3(-4.9, 0, 0.2)
+
+[node name="Cord" type="MeshInstance3D" parent="Shop/Lamps/LampCounter"]
+visible = false
+position = Vector3(0, 2.775, 0)
+mesh = SubResource("mesh_lamp_cord")
+
+[node name="Shade" type="MeshInstance3D" parent="Shop/Lamps/LampCounter"]
+visible = false
+position = Vector3(0, 2.45, 0)
+mesh = SubResource("mesh_lamp_shade")
+
+[node name="Bulb" type="MeshInstance3D" parent="Shop/Lamps/LampCounter"]
+position = Vector3(0, 2.4, 0)
+mesh = SubResource("mesh_bulb")
+
+[node name="Light" type="OmniLight3D" parent="Shop/Lamps/LampCounter"]
+position = Vector3(0, 2.35, 0)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 2.0
+omni_range = 7.0
+shadow_enabled = true
+shadow_bias = 0.3
+shadow_normal_bias = 2.5
+
+[node name="LampEast" type="Node3D" parent="Shop/Lamps"]
+position = Vector3(2.9, 0, 1.3)
+
+[node name="Cord" type="MeshInstance3D" parent="Shop/Lamps/LampEast"]
+visible = false
+position = Vector3(0, 2.775, 0)
+mesh = SubResource("mesh_lamp_cord")
+
+[node name="Shade" type="MeshInstance3D" parent="Shop/Lamps/LampEast"]
+visible = false
+position = Vector3(0, 2.45, 0)
+mesh = SubResource("mesh_lamp_shade")
+
+[node name="Bulb" type="MeshInstance3D" parent="Shop/Lamps/LampEast"]
+position = Vector3(0, 2.4, 0)
+mesh = SubResource("mesh_bulb")
+
+[node name="Light" type="OmniLight3D" parent="Shop/Lamps/LampEast"]
+position = Vector3(0, 2.35, 0)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 2.0
+omni_range = 7.0
+shadow_enabled = true
+shadow_bias = 0.3
+shadow_normal_bias = 2.5
+
+[node name="LampPrep" type="Node3D" parent="Shop/Lamps"]
+position = Vector3(-4, 0, -5)
+
+[node name="Cord" type="MeshInstance3D" parent="Shop/Lamps/LampPrep"]
+visible = false
+position = Vector3(0, 2.775, 0)
+mesh = SubResource("mesh_lamp_cord")
+
+[node name="Shade" type="MeshInstance3D" parent="Shop/Lamps/LampPrep"]
+visible = false
+position = Vector3(0, 2.45, 0)
+mesh = SubResource("mesh_lamp_shade")
+
+[node name="Bulb" type="MeshInstance3D" parent="Shop/Lamps/LampPrep"]
+position = Vector3(0, 2.4, 0)
+mesh = SubResource("mesh_bulb")
+
+[node name="Light" type="OmniLight3D" parent="Shop/Lamps/LampPrep"]
+position = Vector3(0, 2.35, 0)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 2.0
+omni_range = 7.0
+shadow_enabled = true
+shadow_bias = 0.3
+shadow_normal_bias = 2.5
+
+[node name="LampBar" type="Node3D" parent="Shop/Lamps"]
+position = Vector3(3.4, 0, -2.5)
+
+[node name="Cord" type="MeshInstance3D" parent="Shop/Lamps/LampBar"]
+visible = false
+position = Vector3(0, 2.775, 0)
+mesh = SubResource("mesh_lamp_cord")
+
+[node name="Shade" type="MeshInstance3D" parent="Shop/Lamps/LampBar"]
+visible = false
+position = Vector3(0, 2.45, 0)
+mesh = SubResource("mesh_lamp_shade")
+
+[node name="Bulb" type="MeshInstance3D" parent="Shop/Lamps/LampBar"]
+position = Vector3(0, 2.4, 0)
+mesh = SubResource("mesh_bulb")
+
+[node name="Light" type="OmniLight3D" parent="Shop/Lamps/LampBar"]
+position = Vector3(0, 2.35, 0)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 2.0
+omni_range = 7.0
+shadow_enabled = true
+shadow_bias = 0.3
+shadow_normal_bias = 2.5
+
+[node name="City" type="Node3D" parent="."]
+visible = false
+process_mode = 4
+
+[node name="RoadBack" type="CSGBox3D" parent="City"]
+position = Vector3(0, -0.1, -49)
+size = Vector3(64, 0.18, 6)
+material = SubResource("m_road")
+use_collision = true
+
+[node name="SideN" type="CSGBox3D" parent="City"]
+position = Vector3(0, -0.1, -45)
+size = Vector3(64, 0.2, 2)
+material = SubResource("m_side")
+use_collision = true
+
+[node name="SideN2" type="CSGBox3D" parent="City"]
+position = Vector3(0, -0.1, -34.6)
+size = Vector3(64, 0.2, 2)
+material = SubResource("m_side")
+use_collision = true
+
+[node name="SideS_W" type="CSGBox3D" parent="City"]
+position = Vector3(-19.5, -0.1, 5)
+size = Vector3(25, 0.2, 2)
+material = SubResource("m_side")
+use_collision = true
+
+[node name="SideS_E" type="CSGBox3D" parent="City"]
+position = Vector3(19.5, -0.1, 5)
+size = Vector3(25, 0.2, 2)
+material = SubResource("m_side")
+use_collision = true
+
+[node name="EntrancePath" type="CSGBox3D" parent="City"]
+position = Vector3(0, -0.1, 4.6)
+size = Vector3(14, 0.2, 2.8)
+material = SubResource("m_ctop")
+use_collision = true
+
+[node name="RoadFront" type="CSGBox3D" parent="City"]
+position = Vector3(0, -0.1, 9)
+size = Vector3(64, 0.18, 6)
+material = SubResource("m_road")
+use_collision = true
+
+[node name="LotW" type="CSGBox3D" parent="City"]
+position = Vector3(-17, -0.1, -7)
+size = Vector3(18, 0.19, 18)
+material = SubResource("m_road")
+use_collision = true
+
+[node name="LotE" type="CSGBox3D" parent="City"]
+position = Vector3(17, -0.1, -7)
+size = Vector3(18, 0.19, 18)
+material = SubResource("m_road")
+use_collision = true
+
+[node name="ParkLineW0" type="MeshInstance3D" parent="City"]
+position = Vector3(-11.2, 0.002, -11)
+mesh = SubResource("mesh_park")
+
+[node name="ParkLineE0" type="MeshInstance3D" parent="City"]
+position = Vector3(11.2, 0.002, -11)
+mesh = SubResource("mesh_park")
+
+[node name="ParkLineW1" type="MeshInstance3D" parent="City"]
+position = Vector3(-11.2, 0.002, -8)
+mesh = SubResource("mesh_park")
+
+[node name="ParkLineE1" type="MeshInstance3D" parent="City"]
+position = Vector3(11.2, 0.002, -8)
+mesh = SubResource("mesh_park")
+
+[node name="ParkLineW2" type="MeshInstance3D" parent="City"]
+position = Vector3(-11.2, 0.002, -5)
+mesh = SubResource("mesh_park")
+
+[node name="ParkLineE2" type="MeshInstance3D" parent="City"]
+position = Vector3(11.2, 0.002, -5)
+mesh = SubResource("mesh_park")
+
+[node name="ParkLineW3" type="MeshInstance3D" parent="City"]
+position = Vector3(-11.2, 0.002, -2)
+mesh = SubResource("mesh_park")
+
+[node name="ParkLineE3" type="MeshInstance3D" parent="City"]
+position = Vector3(11.2, 0.002, -2)
+mesh = SubResource("mesh_park")
+
+[node name="RoadDashF0" type="MeshInstance3D" parent="City"]
+position = Vector3(-27.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF1" type="MeshInstance3D" parent="City"]
+position = Vector3(-22.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF2" type="MeshInstance3D" parent="City"]
+position = Vector3(-17.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF3" type="MeshInstance3D" parent="City"]
+position = Vector3(-12.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF4" type="MeshInstance3D" parent="City"]
+position = Vector3(-7.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF5" type="MeshInstance3D" parent="City"]
+position = Vector3(-2.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF6" type="MeshInstance3D" parent="City"]
+position = Vector3(2.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF7" type="MeshInstance3D" parent="City"]
+position = Vector3(7.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF8" type="MeshInstance3D" parent="City"]
+position = Vector3(12.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF9" type="MeshInstance3D" parent="City"]
+position = Vector3(17.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF10" type="MeshInstance3D" parent="City"]
+position = Vector3(22.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashF11" type="MeshInstance3D" parent="City"]
+position = Vector3(27.5, -0.005, 9)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB0" type="MeshInstance3D" parent="City"]
+position = Vector3(-27.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB1" type="MeshInstance3D" parent="City"]
+position = Vector3(-22.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB2" type="MeshInstance3D" parent="City"]
+position = Vector3(-17.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB3" type="MeshInstance3D" parent="City"]
+position = Vector3(-12.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB4" type="MeshInstance3D" parent="City"]
+position = Vector3(-7.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB5" type="MeshInstance3D" parent="City"]
+position = Vector3(-2.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB6" type="MeshInstance3D" parent="City"]
+position = Vector3(2.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB7" type="MeshInstance3D" parent="City"]
+position = Vector3(7.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB8" type="MeshInstance3D" parent="City"]
+position = Vector3(12.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB9" type="MeshInstance3D" parent="City"]
+position = Vector3(17.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB10" type="MeshInstance3D" parent="City"]
+position = Vector3(22.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+[node name="RoadDashB11" type="MeshInstance3D" parent="City"]
+position = Vector3(27.5, -0.005, -49)
+mesh = SubResource("mesh_dash")
+
+
+[node name="CK_one_storey_shop_row_0" type="CSGBox3D" parent="City"]
+position = Vector3(-13.00, 2.310, -39.54)
+metadata/coll_only = true
+size = Vector3(12.00, 4.66, 8.92)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_narrow_walk_up_1" type="CSGBox3D" parent="City"]
+position = Vector3(10.50, 6.480, -39.32)
+metadata/coll_only = true
+size = Vector3(4.00, 13.00, 9.37)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_brick_tenement_2" type="CSGBox3D" parent="City"]
+position = Vector3(16.50, 11.510, -39.40)
+metadata/coll_only = true
+size = Vector3(8.00, 23.06, 9.20)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_brownstone_row_house_3" type="CSGBox3D" parent="City"]
+position = Vector3(-13.00, 8.510, 16.10)
+metadata/coll_only = true
+size = Vector3(8.00, 17.06, 8.00)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_one_storey_shop_row_4" type="CSGBox3D" parent="City"]
+position = Vector3(13.00, 2.310, 16.56)
+metadata/coll_only = true
+size = Vector3(12.00, 4.66, 8.92)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_office_tower_5" type="CSGBox3D" parent="City"]
+position = Vector3(-20.00, 13.995, -50.40)
+metadata/coll_only = true
+size = Vector3(8.00, 28.03, 8.00)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_art_deco_setback_tower_6" type="CSGBox3D" parent="City"]
+position = Vector3(0.00, 29.980, -54.40)
+metadata/coll_only = true
+size = Vector3(16.00, 60.00, 16.00)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_postwar_apartment_slab_7" type="CSGBox3D" parent="City"]
+position = Vector3(20.00, 25.010, -52.40)
+metadata/coll_only = true
+size = Vector3(16.00, 50.06, 12.00)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_prewar_apartment_house_8" type="CSGBox3D" parent="City"]
+position = Vector3(-38.40, 20.510, 0.00)
+metadata/coll_only = true
+size = Vector3(12.00, 41.06, 16.00)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_prewar_apartment_house_9" type="CSGBox3D" parent="City"]
+position = Vector3(38.40, 20.510, 0.00)
+metadata/coll_only = true
+size = Vector3(12.00, 41.06, 16.00)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_10" type="CSGBox3D" parent="City"]
+position = Vector3(-22.00, 2.980, 5.40)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_11" type="CSGBox3D" parent="City"]
+position = Vector3(22.00, 2.980, 5.40)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_12" type="CSGBox3D" parent="City"]
+position = Vector3(-26.00, 2.980, 12.60)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_13" type="CSGBox3D" parent="City"]
+position = Vector3(0.00, 2.980, 12.60)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_14" type="CSGBox3D" parent="City"]
+position = Vector3(26.00, 2.980, 12.60)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_15" type="CSGBox3D" parent="City"]
+position = Vector3(-24.00, 2.980, -45.40)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_16" type="CSGBox3D" parent="City"]
+position = Vector3(-8.00, 2.980, -45.40)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_17" type="CSGBox3D" parent="City"]
+position = Vector3(8.00, 2.980, -45.40)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_18" type="CSGBox3D" parent="City"]
+position = Vector3(24.00, 2.980, -45.40)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_19" type="CSGBox3D" parent="City"]
+position = Vector3(-25.50, 2.980, -15.50)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_lamp_20" type="CSGBox3D" parent="City"]
+position = Vector3(25.50, 2.980, -15.50)
+metadata/coll_only = true
+size = Vector3(0.25, 6.00, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_21" type="CSGBox3D" parent="City"]
+position = Vector3(-30.00, 1.080, -44.60)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_22" type="CSGBox3D" parent="City"]
+position = Vector3(30.00, 1.080, -44.60)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_23" type="CSGBox3D" parent="City"]
+position = Vector3(-3.50, 1.080, -44.60)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_24" type="CSGBox3D" parent="City"]
+position = Vector3(3.50, 1.080, -44.60)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_25" type="CSGBox3D" parent="City"]
+position = Vector3(-29.50, 1.080, -20.00)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_26" type="CSGBox3D" parent="City"]
+position = Vector3(-29.50, 1.080, -6.00)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_27" type="CSGBox3D" parent="City"]
+position = Vector3(29.50, 1.080, -20.00)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_28" type="CSGBox3D" parent="City"]
+position = Vector3(29.50, 1.080, -6.00)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_29" type="CSGBox3D" parent="City"]
+position = Vector3(-30.00, 1.080, 12.80)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_30" type="CSGBox3D" parent="City"]
+position = Vector3(30.00, 1.080, 12.80)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_31" type="CSGBox3D" parent="City"]
+position = Vector3(-3.00, 1.080, 12.80)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_street_tree_32" type="CSGBox3D" parent="City"]
+position = Vector3(3.00, 1.080, 12.80)
+metadata/coll_only = true
+size = Vector3(0.30, 2.20, 0.30)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_fire_hydrant_33" type="CSGBox3D" parent="City"]
+position = Vector3(-8.40, 0.385, 5.50)
+metadata/coll_only = true
+size = Vector3(0.51, 0.81, 0.50)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_fire_hydrant_34" type="CSGBox3D" parent="City"]
+position = Vector3(26.50, 0.385, 5.50)
+metadata/coll_only = true
+size = Vector3(0.51, 0.81, 0.50)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_mailbox_35" type="CSGBox3D" parent="City"]
+position = Vector3(8.40, 0.580, 5.50)
+metadata/coll_only = true
+size = Vector3(0.71, 1.20, 0.69)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_bike_rack_36" type="CSGBox3D" parent="City"]
+position = Vector3(20.00, 0.430, 5.50)
+metadata/coll_only = true
+size = Vector3(3.59, 0.90, 0.19)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_newspaper_box_37" type="CSGBox3D" parent="City"]
+position = Vector3(-5.90, 0.530, 4.60)
+metadata/coll_only = true
+size = Vector3(0.50, 1.10, 0.49)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_park_bench_38" type="CSGBox3D" parent="City"]
+position = Vector3(-29.30, 0.450, -13.00)
+metadata/coll_only = true
+size = Vector3(0.73, 0.94, 1.80)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_park_bench_39" type="CSGBox3D" parent="City"]
+position = Vector3(29.30, 0.450, -13.00)
+metadata/coll_only = true
+size = Vector3(0.73, 0.94, 1.80)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_park_bench_40" type="CSGBox3D" parent="City"]
+position = Vector3(0.00, 0.450, 14.20)
+metadata/coll_only = true
+size = Vector3(1.80, 0.94, 0.73)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_wire_trash_basket_41" type="CSGBox3D" parent="City"]
+position = Vector3(-30.50, 0.430, 4.90)
+metadata/coll_only = true
+size = Vector3(0.72, 0.90, 0.72)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_wire_trash_basket_42" type="CSGBox3D" parent="City"]
+position = Vector3(30.50, 0.430, 4.90)
+metadata/coll_only = true
+size = Vector3(0.72, 0.90, 0.72)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_wire_trash_basket_43" type="CSGBox3D" parent="City"]
+position = Vector3(-30.50, 0.430, -45.50)
+metadata/coll_only = true
+size = Vector3(0.72, 0.90, 0.72)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_wire_trash_basket_44" type="CSGBox3D" parent="City"]
+position = Vector3(30.50, 0.430, -45.50)
+metadata/coll_only = true
+size = Vector3(0.72, 0.90, 0.72)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_globe_lamp_45" type="CSGBox3D" parent="City"]
+position = Vector3(7.20, 1.970, 4.80)
+metadata/coll_only = true
+size = Vector3(0.20, 3.98, 0.20)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_traffic_light_46" type="CSGBox3D" parent="City"]
+position = Vector3(-30.00, 2.620, 11.60)
+metadata/coll_only = true
+size = Vector3(0.25, 5.28, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_traffic_light_47" type="CSGBox3D" parent="City"]
+position = Vector3(30.00, 2.620, 11.60)
+metadata/coll_only = true
+size = Vector3(0.25, 5.28, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_traffic_light_48" type="CSGBox3D" parent="City"]
+position = Vector3(-30.00, 2.620, -45.60)
+metadata/coll_only = true
+size = Vector3(0.25, 5.28, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_traffic_light_49" type="CSGBox3D" parent="City"]
+position = Vector3(30.00, 2.620, -45.60)
+metadata/coll_only = true
+size = Vector3(0.25, 5.28, 0.25)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_hot_dog_cart_50" type="CSGBox3D" parent="City"]
+position = Vector3(-9.50, 1.145, 5.00)
+metadata/coll_only = true
+size = Vector3(1.90, 2.33, 2.03)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_newsstand_51" type="CSGBox3D" parent="City"]
+position = Vector3(11.50, 1.130, 5.00)
+metadata/coll_only = true
+size = Vector3(2.50, 2.30, 1.65)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_yellow_cab_54" type="CSGBox3D" parent="City"]
+position = Vector3(-10.75, 0.810, -9.50)
+metadata/coll_only = true
+size = Vector3(4.62, 1.66, 1.91)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_delivery_truck_55" type="CSGBox3D" parent="City"]
+position = Vector3(-10.75, 1.330, -6.50)
+metadata/coll_only = true
+size = Vector3(6.00, 2.70, 2.62)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_yellow_cab_56" type="CSGBox3D" parent="City"]
+position = Vector3(-10.75, 0.810, -3.50)
+metadata/coll_only = true
+size = Vector3(4.62, 1.66, 1.91)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_city_bus_57" type="CSGBox3D" parent="City"]
+position = Vector3(-24.00, 1.580, -6.00)
+metadata/coll_only = true
+size = Vector3(2.18, 3.20, 11.00)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_yellow_cab_58" type="CSGBox3D" parent="City"]
+position = Vector3(10.75, 0.810, -9.50)
+metadata/coll_only = true
+size = Vector3(4.62, 1.66, 1.91)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_yellow_cab_59" type="CSGBox3D" parent="City"]
+position = Vector3(10.75, 0.810, -6.50)
+metadata/coll_only = true
+size = Vector3(4.62, 1.66, 1.91)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+[node name="CK_yellow_cab_60" type="CSGBox3D" parent="City"]
+position = Vector3(24.00, 0.810, -6.00)
+metadata/coll_only = true
+size = Vector3(1.91, 1.66, 4.62)
+material = SubResource("m_bldA")
+use_collision = true
+visible = false
+
+
+[node name="TableO1_Top" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.72, 4.15)
+metadata/coll_only = true
+size = Vector3(0.75, 0.05, 0.75)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="TableO1_Pole" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.36, 4.15)
+metadata/coll_only = true
+size = Vector3(0.08, 0.66, 0.08)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="TableO1_Base" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.02, 4.15)
+metadata/coll_only = true
+size = Vector3(0.35, 0.04, 0.35)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="TableO1_Model" parent="City" instance=ExtResource("45")]
+position = Vector3(-1.3, 0, 4.15)
+scale = Vector3(1.286, 1.04, 1.286)
+
+[node name="TableO2_Top" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.72, 4.15)
+metadata/coll_only = true
+size = Vector3(0.75, 0.05, 0.75)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="TableO2_Pole" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.36, 4.15)
+metadata/coll_only = true
+size = Vector3(0.08, 0.66, 0.08)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="TableO2_Base" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.02, 4.15)
+metadata/coll_only = true
+size = Vector3(0.35, 0.04, 0.35)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="TableO2_Model" parent="City" instance=ExtResource("45")]
+position = Vector3(5.3, 0, 4.15)
+scale = Vector3(1.286, 1.04, 1.286)
+
+[node name="ChairO1_Seat" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.45, 3.55)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO1_Back" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.7, 3.735)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO1_Leg" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.215, 3.55)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO1_Cushion" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.49, 3.55)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="ChairO1_Model" type="Node3D" parent="City"]
+position = Vector3(-1.3, 0, 3.55)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Mesh" parent="City/ChairO1_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ChairO2_Seat" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.45, 4.75)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO2_Back" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.7, 4.565)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO2_Leg" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.215, 4.75)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO2_Cushion" type="CSGBox3D" parent="City"]
+position = Vector3(-1.3, 0.49, 4.75)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="ChairO2_Model" type="Node3D" parent="City"]
+position = Vector3(-1.3, 0, 4.75)
+rotation = Vector3(0, 6.28319, 0)
+
+[node name="Mesh" parent="City/ChairO2_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ChairO3_Seat" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.45, 3.55)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO3_Back" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.7, 3.735)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO3_Leg" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.215, 3.55)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO3_Cushion" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.49, 3.55)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="ChairO3_Model" type="Node3D" parent="City"]
+position = Vector3(5.3, 0, 3.55)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Mesh" parent="City/ChairO3_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ChairO4_Seat" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.45, 4.75)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO4_Back" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.7, 4.565)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO4_Leg" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.215, 4.75)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairO4_Cushion" type="CSGBox3D" parent="City"]
+position = Vector3(5.3, 0.49, 4.75)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="ChairO4_Model" type="Node3D" parent="City"]
+position = Vector3(5.3, 0, 4.75)
+rotation = Vector3(0, 6.28319, 0)
+
+[node name="Mesh" parent="City/ChairO4_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="GravelW" type="CSGBox3D" parent="City"]
+position = Vector3(-2.35, 0.03, 3.72)
+size = Vector3(4.2, 0.06, 0.75)
+material = SubResource("m_gravel")
+
+[node name="GravelE" type="CSGBox3D" parent="City"]
+position = Vector3(6.2, 0.03, 3.72)
+size = Vector3(4.4, 0.06, 0.75)
+material = SubResource("m_gravel")
+
+[node name="AwningShop" type="CSGBox3D" parent="Shop"]
+position = Vector3(2.5, 2.3, 3.5)
+size = Vector3(2.3, 0.08, 0.75)
+material = SubResource("m_awnA")
+
+[node name="PlantO1" type="CSGSphere3D" parent="City"]
+position = Vector3(-3.4, 0.22, 3.72)
+radius = 0.18
+material = SubResource("m_leaf")
+
+[node name="PlantO2" type="CSGSphere3D" parent="City"]
+position = Vector3(-2, 0.22, 3.62)
+radius = 0.18
+material = SubResource("m_leaf")
+
+[node name="PlantO3" type="CSGSphere3D" parent="City"]
+position = Vector3(-0.9, 0.22, 3.85)
+radius = 0.18
+material = SubResource("m_leaf")
+
+[node name="PlantO4" type="CSGSphere3D" parent="City"]
+position = Vector3(5, 0.22, 3.72)
+radius = 0.18
+material = SubResource("m_leaf")
+
+[node name="PlantO5" type="CSGSphere3D" parent="City"]
+position = Vector3(6.4, 0.22, 3.55)
+radius = 0.18
+material = SubResource("m_leaf")
+
+[node name="PlantO6" type="CSGSphere3D" parent="City"]
+position = Vector3(7.6, 0.22, 3.85)
+radius = 0.18
+material = SubResource("m_leaf")
+
+[node name="CityKit" parent="City" instance=ExtResource("46")]
+
+[node name="ShopSign" type="Node3D" parent="City"]
+position = Vector3(4.2, 0, 4.6)
+
+[node name="Post" type="CSGCylinder3D" parent="City/ShopSign"]
+position = Vector3(0, 0.65, 0)
+radius = 0.04
+height = 1.3
+radial_segments = 8
+material = SubResource("m_trunk")
+use_collision = true
+
+[node name="Board" type="CSGBox3D" parent="City/ShopSign"]
+position = Vector3(0, 1.42, 0)
+size = Vector3(1, 0.72, 0.06)
+material = SubResource("m_sign")
+use_collision = true
+
+[node name="Line1" type="Label3D" parent="City/ShopSign"]
+position = Vector3(0, 1.56, 0.038)
+text = "FOR SALE"
+modulate = Color(0.12, 0.16, 0.38, 1)
+font_size = 56
+pixel_size = 0.004
+outline_size = 4
+outline_modulate = Color(1, 1, 1, 1)
+
+[node name="Line2" type="Label3D" parent="City/ShopSign"]
+position = Vector3(0, 1.36, 0.038)
+text = "ဆိုင်ခန်း ရောင်းမည်"
+modulate = Color(0.15, 0.15, 0.15, 1)
+font_size = 44
+pixel_size = 0.004
+outline_size = 3
+outline_modulate = Color(1, 1, 1, 1)
+
+[node name="Line3" type="Label3D" parent="City/ShopSign"]
+position = Vector3(0, 1.18, 0.038)
+text = "5,000 ks"
+modulate = Color(0.72, 0.12, 0.1, 1)
+font_size = 52
+pixel_size = 0.004
+outline_size = 4
+outline_modulate = Color(1, 1, 1, 1)
+
+[node name="Table1_Top" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.73, -0.6)
+metadata/coll_only = true
+size = Vector3(0.9, 0.06, 0.9)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="Table1_Pole" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.35, -0.6)
+metadata/coll_only = true
+size = Vector3(0.1, 0.7, 0.1)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="Table1_Base" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.02, -0.6)
+metadata/coll_only = true
+size = Vector3(0.4, 0.04, 0.4)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="Table1_Cloth" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.7725, -0.6)
+metadata/coll_only = true
+size = Vector3(0.94, 0.015, 0.94)
+material = SubResource("m_cloth")
+use_collision = true
+
+[node name="Table1_Model" parent="Shop" instance=ExtResource("45")]
+position = Vector3(-1.5, 0, -0.6)
+scale = Vector3(1.286, 1.04, 1.286)
+
+[node name="Table2_Top" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.73, -0.6)
+metadata/coll_only = true
+size = Vector3(0.9, 0.06, 0.9)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="Table2_Pole" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.35, -0.6)
+metadata/coll_only = true
+size = Vector3(0.1, 0.7, 0.1)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="Table2_Base" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.02, -0.6)
+metadata/coll_only = true
+size = Vector3(0.4, 0.04, 0.4)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="Table2_Cloth" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.7725, -0.6)
+metadata/coll_only = true
+size = Vector3(0.94, 0.015, 0.94)
+material = SubResource("m_cloth")
+use_collision = true
+
+[node name="Table2_Model" parent="Shop" instance=ExtResource("45")]
+position = Vector3(0.2, 0, -0.6)
+scale = Vector3(1.286, 1.04, 1.286)
+
+[node name="Table3_Top" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.73, 1.6)
+metadata/coll_only = true
+size = Vector3(0.9, 0.06, 0.9)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="Table3_Pole" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.35, 1.6)
+metadata/coll_only = true
+size = Vector3(0.1, 0.7, 0.1)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="Table3_Base" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.02, 1.6)
+metadata/coll_only = true
+size = Vector3(0.4, 0.04, 0.4)
+material = SubResource("m_table")
+use_collision = true
+
+[node name="Table3_Cloth" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.7725, 1.6)
+metadata/coll_only = true
+size = Vector3(0.94, 0.015, 0.94)
+material = SubResource("m_cloth")
+use_collision = true
+
+[node name="Table3_Model" parent="Shop" instance=ExtResource("45")]
+position = Vector3(-0.3, 0, 1.6)
+scale = Vector3(1.286, 1.04, 1.286)
+
+[node name="Chair1_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.45, 0.05)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair1_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.7, 0.235)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair1_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.215, 0.05)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair1_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.49, 0.05)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="Chair1_Model" type="Node3D" parent="Shop"]
+position = Vector3(-1.5, 0, 0.05)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Mesh" parent="Shop/Chair1_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Chair2_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.45, -1.25)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair2_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.7, -1.435)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair2_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.215, -1.25)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair2_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.5, 0.49, -1.25)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="Chair2_Model" type="Node3D" parent="Shop"]
+position = Vector3(-1.5, 0, -1.25)
+rotation = Vector3(0, 6.28319, 0)
+
+[node name="Mesh" parent="Shop/Chair2_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Chair3_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.45, 0.05)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair3_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.7, 0.235)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair3_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.215, 0.05)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair3_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.49, 0.05)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="Chair3_Model" type="Node3D" parent="Shop"]
+position = Vector3(0.2, 0, 0.05)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Mesh" parent="Shop/Chair3_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Chair4_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.45, -1.25)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair4_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.7, -1.435)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair4_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.215, -1.25)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair4_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.2, 0.49, -1.25)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="Chair4_Model" type="Node3D" parent="Shop"]
+position = Vector3(0.2, 0, -1.25)
+rotation = Vector3(0, 6.28319, 0)
+
+[node name="Mesh" parent="Shop/Chair4_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Chair5_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.45, 2.45)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair5_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.7, 2.635)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair5_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.215, 2.45)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair5_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.49, 2.45)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="Chair5_Model" type="Node3D" parent="Shop"]
+position = Vector3(-0.3, 0, 2.45)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Mesh" parent="Shop/Chair5_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Chair6_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.45, 0.75)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair6_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.7, 0.565)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair6_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.215, 0.75)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="Chair6_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(-0.3, 0.49, 0.75)
+rotation = Vector3(3.14159, 0, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="Chair6_Model" type="Node3D" parent="Shop"]
+position = Vector3(-0.3, 0, 0.75)
+rotation = Vector3(0, 6.28319, 0)
+
+[node name="Mesh" parent="Shop/Chair6_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Table5_Top" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.7, 0.72, 0.5)
+metadata/coll_only = true
+size = Vector3(0.65, 0.05, 0.65)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="Table5_Pole" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.7, 0.36, 0.5)
+metadata/coll_only = true
+size = Vector3(0.08, 0.66, 0.08)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="Table5_Base" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.7, 0.02, 0.5)
+metadata/coll_only = true
+size = Vector3(0.35, 0.04, 0.35)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="Table5_Model" parent="Shop" instance=ExtResource("45")]
+position = Vector3(-2.7, 0, 0.5)
+scale = Vector3(1.286, 1.04, 1.286)
+
+[node name="Table6_Top" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.7, 0.72, 1.7)
+metadata/coll_only = true
+size = Vector3(0.65, 0.05, 0.65)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="Table6_Pole" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.7, 0.36, 1.7)
+metadata/coll_only = true
+size = Vector3(0.08, 0.66, 0.08)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="Table6_Base" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.7, 0.02, 1.7)
+metadata/coll_only = true
+size = Vector3(0.35, 0.04, 0.35)
+material = SubResource("m_table")
+use_collision = true
+visible = false
+
+[node name="Table6_Model" parent="Shop" instance=ExtResource("45")]
+position = Vector3(-2.7, 0, 1.7)
+scale = Vector3(1.286, 1.04, 1.286)
+
+[node name="ChairN1_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.07, 0.45, 0.5)
+rotation = Vector3(1.5708, 0, 0)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN1_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.885, 0.7, 0.5)
+rotation = Vector3(1.5708, 0, 0)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN1_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.07, 0.215, 0.5)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN1_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.07, 0.49, 0.5)
+rotation = Vector3(1.5708, 0, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="ChairN1_Model" type="Node3D" parent="Shop"]
+position = Vector3(-2.07, 0, 0.5)
+rotation = Vector3(0, 4.71239, 0)
+
+[node name="Mesh" parent="Shop/ChairN1_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ChairN2_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.33, 0.45, 0.5)
+rotation = Vector3(-1.5708, 0, 0)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN2_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.515, 0.7, 0.5)
+rotation = Vector3(-1.5708, 0, 0)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN2_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.33, 0.215, 0.5)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN2_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.33, 0.49, 0.5)
+rotation = Vector3(-1.5708, 0, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="ChairN2_Model" type="Node3D" parent="Shop"]
+position = Vector3(-3.33, 0, 0.5)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Mesh" parent="Shop/ChairN2_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ChairN3_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.07, 0.45, 1.7)
+rotation = Vector3(1.5708, 0, 0)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN3_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(-1.885, 0.7, 1.7)
+rotation = Vector3(1.5708, 0, 0)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN3_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.07, 0.215, 1.7)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN3_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.07, 0.49, 1.7)
+rotation = Vector3(1.5708, 0, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="ChairN3_Model" type="Node3D" parent="Shop"]
+position = Vector3(-2.07, 0, 1.7)
+rotation = Vector3(0, 4.71239, 0)
+
+[node name="Mesh" parent="Shop/ChairN3_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ChairN4_Seat" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.33, 0.45, 1.7)
+rotation = Vector3(-1.5708, 0, 0)
+size = Vector3(0.42, 0.05, 0.42)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN4_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.515, 0.7, 1.7)
+rotation = Vector3(-1.5708, 0, 0)
+size = Vector3(0.42, 0.5, 0.05)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN4_Leg" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.33, 0.215, 1.7)
+size = Vector3(0.08, 0.43, 0.08)
+material = SubResource("m_chair")
+use_collision = true
+visible = false
+
+[node name="ChairN4_Cushion" type="CSGBox3D" parent="Shop"]
+position = Vector3(-3.33, 0.49, 1.7)
+rotation = Vector3(-1.5708, 0, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = SubResource("m_cushion")
+use_collision = true
+visible = false
+
+[node name="ChairN4_Model" type="Node3D" parent="Shop"]
+position = Vector3(-3.33, 0, 1.7)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Mesh" parent="Shop/ChairN4_Model" instance=ExtResource("15")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Stool1_Seat" type="CSGCylinder3D" parent="Shop"]
+visible = false
+position = Vector3(-1.3, 0.44, -2.2)
+radius = 0.19
+height = 0.06
+material = SubResource("m_cushion")
+use_collision = true
+
+[node name="Stool1_Leg" type="MeshInstance3D" parent="Shop"]
+visible = false
+position = Vector3(-1.3, 0.21, -2.2)
+mesh = SubResource("mesh_stoolleg")
+material_override = SubResource("m_table")
+
+[node name="Stool2_Seat" type="CSGCylinder3D" parent="Shop"]
+visible = false
+position = Vector3(0.3, 0.44, -2.2)
+radius = 0.19
+height = 0.06
+material = SubResource("m_cushion")
+use_collision = true
+
+[node name="Stool2_Leg" type="MeshInstance3D" parent="Shop"]
+visible = false
+position = Vector3(0.3, 0.21, -2.2)
+mesh = SubResource("mesh_stoolleg")
+material_override = SubResource("m_table")
+
+[node name="Stool3_Seat" type="CSGCylinder3D" parent="Shop"]
+visible = false
+position = Vector3(-0.95, 0.44, -1.9)
+radius = 0.19
+height = 0.06
+material = SubResource("m_cushion")
+use_collision = true
+
+[node name="Stool3_Leg" type="MeshInstance3D" parent="Shop"]
+visible = false
+position = Vector3(-0.95, 0.21, -1.9)
+mesh = SubResource("mesh_stoolleg")
+material_override = SubResource("m_table")
+
+[node name="Stool4_Seat" type="CSGCylinder3D" parent="Shop"]
+visible = false
+position = Vector3(-0.05, 0.44, -1.9)
+radius = 0.19
+height = 0.06
+material = SubResource("m_cushion")
+use_collision = true
+
+[node name="Stool4_Leg" type="MeshInstance3D" parent="Shop"]
+visible = false
+position = Vector3(-0.05, 0.21, -1.9)
+mesh = SubResource("mesh_stoolleg")
+material_override = SubResource("m_table")
+
+[node name="StoolB1_Seat" type="CSGCylinder3D" parent="Shop"]
+visible = false
+position = Vector3(2.2, 0.66, -1.85)
+radius = 0.19
+height = 0.06
+material = SubResource("m_cushion")
+use_collision = true
+
+[node name="StoolB1_Leg" type="MeshInstance3D" parent="Shop"]
+visible = false
+position = Vector3(2.2, 0.33, -1.85)
+scale = Vector3(1.0, 1.57, 1.0)
+mesh = SubResource("mesh_stoolleg")
+material_override = SubResource("m_table")
+
+[node name="StoolB2_Seat" type="CSGCylinder3D" parent="Shop"]
+visible = false
+position = Vector3(3.4, 0.66, -1.85)
+radius = 0.19
+height = 0.06
+material = SubResource("m_cushion")
+use_collision = true
+
+[node name="StoolB2_Leg" type="MeshInstance3D" parent="Shop"]
+visible = false
+position = Vector3(3.4, 0.33, -1.85)
+scale = Vector3(1.0, 1.57, 1.0)
+mesh = SubResource("mesh_stoolleg")
+material_override = SubResource("m_table")
+
+[node name="StoolB3_Seat" type="CSGCylinder3D" parent="Shop"]
+visible = false
+position = Vector3(4.6, 0.66, -1.85)
+radius = 0.19
+height = 0.06
+material = SubResource("m_cushion")
+use_collision = true
+
+[node name="StoolB3_Leg" type="MeshInstance3D" parent="Shop"]
+visible = false
+position = Vector3(4.6, 0.33, -1.85)
+scale = Vector3(1.0, 1.57, 1.0)
+mesh = SubResource("mesh_stoolleg")
+material_override = SubResource("m_table")
+
+[node name="ItemPlate1" parent="Shop" instance=ExtResource("2")]
+position = Vector3(-1.5, 0.8, -0.6)
+
+[node name="ItemPlate2" parent="Shop" instance=ExtResource("2")]
+position = Vector3(0.2, 0.8, -0.6)
+
+[node name="ItemPlate3" parent="Shop" instance=ExtResource("2")]
+position = Vector3(-0.3, 0.8, 1.6)
+
+[node name="ItemCup1" parent="Shop" instance=ExtResource("3")]
+position = Vector3(-1.72, 0.84, -0.82)
+
+[node name="ItemCup2" parent="Shop" instance=ExtResource("3")]
+position = Vector3(0.42, 0.84, -0.82)
+
+[node name="ItemCup3" parent="Shop" instance=ExtResource("3")]
+position = Vector3(-0.52, 0.84, 1.38)
+
+[node name="ItemBowl1" parent="Shop" instance=ExtResource("4")]
+position = Vector3(-1.26, 0.83, -0.36)
+
+[node name="ItemBowl2" parent="Shop" instance=ExtResource("4")]
+position = Vector3(-0.05, 0.83, 1.84)
+
+[node name="ItemTray1" parent="Shop/POSCounter" instance=ExtResource("5")]
+position = Vector3(0, 1.14, -0.8)
+
+[node name="ItemMeat" parent="Shop" instance=ExtResource("6")]
+position = Vector3(1.2, 1.01, -6.6)
+
+[node name="ServePlate" parent="Shop" instance=ExtResource("2")]
+position = Vector3(2.5, 1.005, -6.55)
+
+[node name="CoffeeCup1" parent="Shop" instance=ExtResource("3")]
+position = Vector3(3.24, 0.96, -6.3)
+
+[node name="CoffeeCup2" parent="Shop" instance=ExtResource("3")]
+position = Vector3(3.08, 0.96, -6.24)
+
+[node name="StoveStation" type="Node3D" parent="."]
+visible = false
+process_mode = 4
+script = ExtResource("7")
+
+[node name="PotBody" type="CSGBox3D" parent="StoveStation"]
+position = Vector3(4.35, 0.98, -6.6)
+size = Vector3(0.5, 0.2, 0.5)
+material = SubResource("m_pot")
+use_collision = true
+
+[node name="PotRim" type="MeshInstance3D" parent="StoveStation"]
+position = Vector3(4.35, 1.09, -6.6)
+mesh = SubResource("mesh_pot_rim")
+
+[node name="PotHandleL" type="MeshInstance3D" parent="StoveStation"]
+position = Vector3(4.11, 1.04, -6.6)
+mesh = SubResource("mesh_pot_handle")
+
+[node name="PotHandleR" type="MeshInstance3D" parent="StoveStation"]
+position = Vector3(4.59, 1.04, -6.6)
+mesh = SubResource("mesh_pot_handle")
+
+[node name="KnobL" type="MeshInstance3D" parent="StoveStation"]
+position = Vector3(4.2, 0.75, -6.18)
+visible = false
+mesh = SubResource("mesh_knob")
+
+[node name="KnobR" type="MeshInstance3D" parent="StoveStation"]
+position = Vector3(4.5, 0.75, -6.18)
+visible = false
+mesh = SubResource("mesh_knob")
+
+[node name="Slot" type="Marker3D" parent="StoveStation"]
+position = Vector3(4.35, 1.11, -6.6)
+
+[node name="CookArea" type="Area3D" parent="StoveStation"]
+position = Vector3(4.35, 1.24, -6.6)
+
+[node name="AreaShape" type="CollisionShape3D" parent="StoveStation/CookArea"]
+shape = SubResource("area_shape")
+
+[node name="ProgressBG" type="MeshInstance3D" parent="StoveStation"]
+position = Vector3(4.35, 1.42, -6.32)
+mesh = SubResource("bar_bg_mesh")
+material_override = SubResource("m_bar_bg")
+
+[node name="ProgressFill" type="MeshInstance3D" parent="StoveStation/ProgressBG"]
+position = Vector3(0, 0, 0.008)
+mesh = SubResource("bar_fill_mesh")
+material_override = SubResource("m_bar_fill")
+
+[node name="Fridge" type="Node3D" parent="Shop" groups=["fridge"]]
+script = ExtResource("201")
+
+[node name="FridgeModel" parent="Shop/Fridge" instance=ExtResource("211")]
+position = Vector3(-4.65, 0, -6.28)
+scale = Vector3(1.267, 1.267, 1.267)
+
+[node name="Body" type="CSGBox3D" parent="Shop/Fridge"]
+position = Vector3(-4.65, 0.95, -6.28)
+size = Vector3(0.78, 1.92, 0.72)
+use_collision = true
+visible = false
+
+[node name="Slots" type="Node3D" parent="Shop/Fridge"]
+
+[node name="Slot1" type="Marker3D" parent="Shop/Fridge/Slots"]
+position = Vector3(-4.85, 0.53, -6.33)
+
+[node name="Slot2" type="Marker3D" parent="Shop/Fridge/Slots"]
+position = Vector3(-4.45, 0.53, -6.33)
+
+[node name="Slot3" type="Marker3D" parent="Shop/Fridge/Slots"]
+position = Vector3(-4.85, 0.91, -6.33)
+
+[node name="Slot4" type="Marker3D" parent="Shop/Fridge/Slots"]
+position = Vector3(-4.45, 0.91, -6.33)
+
+[node name="InsideLight" type="OmniLight3D" parent="Shop/Fridge"]
+position = Vector3(-4.5, 1.35, -6.2)
+visible = false
+light_energy = 1.15
+omni_range = 0.85
+shadow_enabled = true
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="Shop/Fridge"]
+position = Vector3(-4.5, 1.3, -5.95)
+stream = ExtResource("210")
+
+[node name="CoffeeMachine" type="Node3D" parent="Shop"]
+script = ExtResource("202")
+
+[node name="Body" type="CSGBox3D" parent="Shop/CoffeeMachine"]
+position = Vector3(3.55, 1.158, -6.66)
+size = Vector3(0.36, 0.48, 0.56)
+material = SubResource("m_mach")
+use_collision = true
+visible = false
+metadata/coll_only = true
+
+[node name="Model" parent="Shop/CoffeeMachine" instance=ExtResource("215")]
+position = Vector3(3.55, 0.92, -6.66)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="Tray" type="Marker3D" parent="Shop/CoffeeMachine"]
+position = Vector3(3.55, 0.96, -6.35)
+
+[node name="PourSound" type="AudioStreamPlayer3D" parent="Shop/CoffeeMachine"]
+position = Vector3(3.55, 1.15, -6.35)
+stream = ExtResource("208")
+
+[node name="DoorPivot" type="Node3D" parent="Shop"]
+position = Vector3(1.989, 0, 3.055)
+
+[node name="Door" type="CSGBox3D" parent="Shop/DoorPivot"]
+position = Vector3(0.529, 1.06, 0)
+size = Vector3(1.06, 2.12, 0.05)
+material = SubResource("m_door")
+use_collision = false
+visible = false
+
+[node name="DoorColl" type="StaticBody3D" parent="Shop/DoorPivot"]
+position = Vector3(0.529, 1.06, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Shop/DoorPivot/DoorColl"]
+shape = SubResource("door_coll_shape")
+
+
+[node name="WinFrame" type="CSGBox3D" parent="Shop/DoorPivot/Door"]
+position = Vector3(0, 0.44, 0.028)
+size = Vector3(0.6, 0.96, 0.012)
+material = SubResource("m_pos")
+
+[node name="WinGlass" type="CSGBox3D" parent="Shop/DoorPivot/Door"]
+position = Vector3(0, 0.44, 0.037)
+size = Vector3(0.56, 0.92, 0.012)
+material = SubResource("m_glass")
+
+[node name="WinFrameBack" type="CSGBox3D" parent="Shop/DoorPivot/Door"]
+position = Vector3(0, 0.44, -0.028)
+size = Vector3(0.6, 0.96, 0.012)
+material = SubResource("m_pos")
+
+[node name="WinGlassBack" type="CSGBox3D" parent="Shop/DoorPivot/Door"]
+position = Vector3(0, 0.44, -0.037)
+size = Vector3(0.56, 0.92, 0.012)
+material = SubResource("m_glass")
+
+[node name="HandleOut" type="CSGBox3D" parent="Shop/DoorPivot/Door"]
+position = Vector3(0.47, 0, 0.04)
+size = Vector3(0.045, 0.36, 0.03)
+material = SubResource("m_steel")
+
+[node name="HandleIn" type="CSGBox3D" parent="Shop/DoorPivot/Door"]
+position = Vector3(0.47, 0, -0.04)
+size = Vector3(0.045, 0.36, 0.03)
+material = SubResource("m_steel")
+
+[node name="DoorModelHD" parent="Shop" instance=ExtResource("213")]
+position = Vector3(2.5, 0, 3.055)
+scale = Vector3(1.188, 1.024, 1)
+
+[node name="SK_Back" type="CSGBox3D" parent="Shop"]
+position = Vector3(0, 0.0225, -6.95)
+size = Vector3(12.22, 0.045, 0.04)
+material = SubResource("m_trim")
+
+[node name="SK_Left" type="CSGBox3D" parent="Shop"]
+position = Vector3(-5.95, 0.0225, -2)
+size = Vector3(0.04, 0.045, 10.22)
+material = SubResource("m_trim")
+
+[node name="SK_Right" type="CSGBox3D" parent="Shop"]
+position = Vector3(5.95, 0.0225, -2)
+size = Vector3(0.04, 0.045, 10.22)
+material = SubResource("m_trim")
+
+[node name="SK_FrontL" type="CSGBox3D" parent="Shop"]
+position = Vector3(-2.035, 0.0225, 2.97)
+size = Vector3(7.87, 0.045, 0.04)
+material = SubResource("m_trim")
+
+[node name="SK_FrontR" type="CSGBox3D" parent="Shop"]
+position = Vector3(4.535, 0.0225, 2.97)
+size = Vector3(2.87, 0.045, 0.04)
+material = SubResource("m_trim")
+
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="Shop"]
+position = Vector3(2.5, 1.3, 2.7)
+stream = ExtResource("209")
+
+[node name="DoorSign" type="Node3D" parent="Shop"]
+position = Vector3(3.65, 1.45, 3.21)
+
+[node name="Board" type="CSGBox3D" parent="Shop/DoorSign"]
+size = Vector3(0.62, 0.4, 0.06)
+material = SubResource("m_sign")
+use_collision = true
+
+[node name="Text" type="Label3D" parent="Shop/DoorSign"]
+position = Vector3(0, 0, 0.04)
+text = "CLOSED"
+modulate = Color(0.75, 0.12, 0.1, 1)
+font_size = 64
+pixel_size = 0.004
+outline_size = 8
+outline_modulate = Color(1, 1, 1, 1)
+
+[node name="FlowerPot" type="Node3D" parent="Shop"]
+position = Vector3(3.6, 0, 2.5)
+
+[node name="Pot" type="CSGCylinder3D" parent="Shop/FlowerPot"]
+visible = false
+position = Vector3(0, 0.11, 0)
+top_radius = 0.12
+bottom_radius = 0.09
+height = 0.22
+radial_segments = 10
+material = SubResource("m_potclay")
+use_collision = true
+
+[node name="Soil" type="CSGCylinder3D" parent="Shop/FlowerPot"]
+visible = false
+position = Vector3(0, 0.22, 0)
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.03
+radial_segments = 10
+material = SubResource("m_trunk")
+
+[node name="Stem" type="CSGCylinder3D" parent="Shop/FlowerPot"]
+visible = false
+position = Vector3(0, 0.33, 0)
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.2
+radial_segments = 6
+material = SubResource("m_leaf")
+
+[node name="Flower" type="CSGSphere3D" parent="Shop/FlowerPot"]
+visible = false
+position = Vector3(0, 0.45, 0)
+radius = 0.07
+radial_segments = 8
+rings = 4
+material = SubResource("m_cushion")
+
+[node name="Flower2" type="CSGSphere3D" parent="Shop/FlowerPot"]
+visible = false
+position = Vector3(0.06, 0.42, 0.03)
+radius = 0.05
+radial_segments = 8
+rings = 4
+material = SubResource("m_awnA")
+
+[node name="LeafBall" type="CSGSphere3D" parent="Shop/FlowerPot"]
+visible = false
+position = Vector3(-0.06, 0.37, 0)
+radius = 0.06
+radial_segments = 8
+rings = 4
+material = SubResource("m_leaf")
+
+[node name="CustomerManager" type="Node3D" parent="."]
+visible = false
+process_mode = 4
+script = ExtResource("8")
+
+[node name="NavRegion" type="NavigationRegion3D" parent="CustomerManager"]
+
+[node name="Economy" type="Node" parent="."]
+script = ExtResource("9")
+
+[node name="StoryManager" type="Node" parent="." groups=["story"]]
+visible = false
+process_mode = 4
+script = ExtResource("11")
+
+[node name="ShopUI" type="CanvasLayer" parent="."]
+visible = false
+process_mode = 4
+script = ExtResource("10")
+
+[node name="MoneyLabel" type="Label" parent="ShopUI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_right = -14.0
+offset_top = 8.0
+offset_bottom = 44.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Money: 10,000 ks"
+horizontal_alignment = 2
+
+[node name="ObjectiveLabel" type="Label" parent="ShopUI"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
+offset_right = 330.0
+offset_top = 46.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(1, 1, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 17
+text = "FOR SALE ဆိုင်းဘုတ်ကို လျှောက်သွားပြီး ဆိုင်ခန်း ဝယ်ယူပါ (5,000 ks)"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SupplyRoot" type="Control" parent="ShopUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+visible = false
+
+[node name="SupplyManager" type="Node" parent="." groups=["supply"]]
+visible = false
+process_mode = 4
+script = ExtResource("26")
+
+[node name="Player" parent="." instance=ExtResource("1")]
+visible = false
+process_mode = 4
+position = Vector3(2.5, 0.15, 27.0)
+
+[node name="UI" type="CanvasLayer" parent="."]
+visible = false
+process_mode = 4
+
+[node name="Hint" type="Label" parent="UI"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 760.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 18
+text = "WASD / Arrows = Move   |   Mouse = Look   |   Shift = Sprint   |   Space = Jump   |   E = Pick Up / Drop   |   Esc = Release Mouse"
+[node name="HoodHD" parent="Shop" instance=ExtResource("217")]
+position = Vector3(4.35, 1.91, -6.6)
+scale = Vector3(1.35, 1.15, 1.35)
+
+[node name="SinkHD" parent="Shop" instance=ExtResource("218")]
+position = Vector3(0.0, 0.0, -6.6)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="SinkColl" type="CSGBox3D" parent="Shop"]
+position = Vector3(0.0, 0.46, -6.6)
+size = Vector3(0.86, 0.92, 0.68)
+material = SubResource("m_ctop")
+use_collision = true
+visible = false
+metadata/coll_only = true
+
+[node name="ToasterHD" parent="Shop" instance=ExtResource("238")]
+position = Vector3(3.18, 0.92, -6.55)
+rotation = Vector3(0, -0.26, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="MicroHD" parent="Shop" instance=ExtResource("237")]
+position = Vector3(-3.3, 2.0, -6.75)
+rotation = Vector3(0, 0.35, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="RegisterHD" parent="Shop/POSCounter" instance=ExtResource("219")]
+position = Vector3(0.0, 1.08, 1.05)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="TableLampHD" parent="Shop/POSCounter" instance=ExtResource("230")]
+position = Vector3(0.0, 1.08, -0.7)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="CakeStandHD" parent="Shop" instance=ExtResource("220")]
+position = Vector3(5.5, 1.2, 1.9)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="VaseHD" parent="Shop" instance=ExtResource("221")]
+position = Vector3(5.5, 1.2, 1.55)
+
+[node name="BarHD1" parent="Shop" instance=ExtResource("222")]
+position = Vector3(2.51, 0.0, -2.5)
+scale = Vector3(1.15, 0.92, 1.05)
+
+[node name="BarHD2" parent="Shop" instance=ExtResource("222")]
+position = Vector3(4.29, 0.0, -2.5)
+scale = Vector3(1.15, 0.92, 1.05)
+
+[node name="StoolBHD1" parent="Shop" instance=ExtResource("223")]
+position = Vector3(2.2, 0.0, -1.85)
+
+[node name="StoolBHD2" parent="Shop" instance=ExtResource("223")]
+position = Vector3(3.4, 0.0, -1.85)
+
+[node name="StoolBHD3" parent="Shop" instance=ExtResource("223")]
+position = Vector3(4.6, 0.0, -1.85)
+
+[node name="StoolHD1" parent="Shop" instance=ExtResource("223")]
+position = Vector3(-1.3, 0.0, -2.2)
+
+[node name="StoolHD2" parent="Shop" instance=ExtResource("223")]
+position = Vector3(0.3, 0.0, -2.2)
+
+[node name="StoolHD3" parent="Shop" instance=ExtResource("223")]
+position = Vector3(-0.95, 0.0, -1.9)
+
+[node name="StoolHD4" parent="Shop" instance=ExtResource("223")]
+position = Vector3(-0.05, 0.0, -1.9)
+
+[node name="CommIslandHD" parent="Shop" instance=ExtResource("224")]
+position = Vector3(-0.5, 0.0, -2.2)
+scale = Vector3(0.75, 0.75, 0.75)
+
+[node name="DishRackHD" parent="Shop" instance=ExtResource("225")]
+position = Vector3(-0.72, 0.84, -2.32)
+rotation = Vector3(0, 0.5, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="LampHD_Dining" parent="Shop/Lamps/LampDining" instance=ExtResource("226")]
+position = Vector3(0.0, 2.08, 0.0)
+
+[node name="LampHD_Kitchen" parent="Shop/Lamps/LampKitchen" instance=ExtResource("226")]
+position = Vector3(0.0, 2.08, 0.0)
+
+[node name="LampHD_Counter" parent="Shop/Lamps/LampCounter" instance=ExtResource("226")]
+position = Vector3(0.0, 2.08, 0.0)
+
+[node name="LampHD_East" parent="Shop/Lamps/LampEast" instance=ExtResource("226")]
+position = Vector3(0.0, 2.08, 0.0)
+
+[node name="LampHD_Prep" parent="Shop/Lamps/LampPrep" instance=ExtResource("226")]
+position = Vector3(0.0, 2.08, 0.0)
+
+[node name="LampHD_Bar" parent="Shop/Lamps/LampBar" instance=ExtResource("226")]
+position = Vector3(0.0, 2.08, 0.0)
+
+[node name="ClockHD" parent="Shop" instance=ExtResource("227")]
+position = Vector3(0.8, 2.55, -6.96)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="FrameHD1" parent="Shop" instance=ExtResource("228")]
+position = Vector3(-1.5, 2.5, -6.96)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="FrameHD2" parent="Shop" instance=ExtResource("228")]
+position = Vector3(5.92, 1.6, -1.2)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="ArtHD" parent="Shop" instance=ExtResource("229")]
+position = Vector3(2.1, 2.62, -6.96)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="FloorLampHD" parent="Shop" instance=ExtResource("231")]
+position = Vector3(5.35, 0.0, -5.6)
+
+[node name="AwningHD" parent="Shop" instance=ExtResource("235")]
+position = Vector3(2.5, 2.5, 3.7)
+scale = Vector3(1.15, 1.0, 1.05)
+
+[node name="FlowerPotHD" parent="Shop/FlowerPot" instance=ExtResource("232")]
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="ChairO1HD" parent="City" instance=ExtResource("234")]
+position = Vector3(-1.3, 0.0, 3.55)
+rotation = Vector3(0, 0, 0)
+
+[node name="ChairO2HD" parent="City" instance=ExtResource("234")]
+position = Vector3(-1.3, 0.0, 4.75)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="ChairO3HD" parent="City" instance=ExtResource("234")]
+position = Vector3(5.3, 0.0, 3.55)
+rotation = Vector3(0, 0, 0)
+
+[node name="ChairO4HD" parent="City" instance=ExtResource("234")]
+position = Vector3(5.3, 0.0, 4.75)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="FanHD" parent="Shop" instance=ExtResource("236")]
+position = Vector3(0.0, 2.27, -1.8)
+scale = Vector3(0.9, 0.9, 0.9)
+script = ExtResource("239")
+
+[node name="VanCity" type="Node3D" parent="."]
+script = ExtResource("vm2")
+
+[node name="VanRig" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.5, 0.3, 24)
+script = ExtResource("vm3")
+
+[node name="VanWorld" type="Node3D" parent="."]
+script = ExtResource("vw1")
+
+[node name="VanUI" type="CanvasLayer" parent="."]
+script = ExtResource("vm4")

@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/pickable.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="s0"]
+albedo_color = Color(0.78, 0.42, 0.3, 1)
+
+[sub_resource type="CylinderMesh" id="s1"]
+top_radius = 0.13
+bottom_radius = 0.06
+height = 0.09
+material = SubResource("s0")
+
+[sub_resource type="StandardMaterial3D" id="s2"]
+albedo_color = Color(0.85, 0.65, 0.2, 1)
+
+[sub_resource type="CylinderMesh" id="s3"]
+top_radius = 0.105
+bottom_radius = 0.05
+height = 0.02
+material = SubResource("s2")
+
+[sub_resource type="BoxShape3D" id="s4"]
+size = Vector3(0.26, 0.09, 0.26)
+
+[sub_resource type="PhysicsMaterial" id="s5"]
+friction = 1.0
+bounce = 0.1
+
+[node name="ItemBowl" type="RigidBody3D"]
+script = ExtResource("1")
+item_name = "Bowl"
+physics_material_override = SubResource("s5")
+continuous_cd = true
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("s1")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Part0" type="MeshInstance3D" parent="Decor"]
+position = Vector3(0, 0.045, 0)
+mesh = SubResource("s3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("s4")
