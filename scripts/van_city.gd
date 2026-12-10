@@ -432,7 +432,7 @@ func _build_zone_market(z: Node3D) -> void:
 func _build_zone_houses(z: Node3D) -> void:
 	var p := _zone_node(z, "ZoneHouses")
 	var y := 0.04
-	# odel, target_w, target_d, pos, yaw] — မြောက်တန်း yaw PI
+	# [model, target_w, target_d, pos, yaw] — မြောက်တန်း yaw PI
 	# (front တောင်/center) · တောင်တန်း 0.0 · townhouse ±PI/2 (front
 	# plot-center — narrow 6×14.5) — grab3d default front −z —
 	var hs := [
