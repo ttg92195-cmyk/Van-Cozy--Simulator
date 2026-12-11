@@ -1,176 +1,142 @@
 // ==============================================================
-// Anime Style Sky Shader — Phase 3 (v50.16)
-// ပေးထားသော anime sky shader (shader_type sky) — မြို့ပတ် Van ဂိမ်းကောင်းကင်
-// WorldEnvironment → Environment → Sky → ShaderMaterial နဲ့ ချိတ်ထားသည်
-// (scenes/main.tscn — Inspector မှ uniform များ လွတ်လပ်စွာ ပြင်နိုင်သည်)
+// Painted Sky Shader — v55 (user ပေးထားသော sky shader algorithm) —
+// zenith→horizon gradient · နေ disc + ကျယ် glow (နေအနိမ့် ပိုပူ) ·
+// လေနဲ့ ပြေးသော layered တိမ် (နေဘက် အနား တောက်) · မှောင်ရင် ကြယ် —
 //
-// Inspector tuning အကြောင်းအရာ —
-//   background  — ကောင်းကင် အပေါ်/အောက် အရောင်များ (ပြာ)
-//   sun         — နေ အရွယ်/ခြောက်သွေ့မှု/glow + အရောင်
-//   horizon     — မိုးကုန်း အနီအောင်း (horizon haze)
-//   cloud_shape — တိမ်ပုံစံ (cloud_hor_tex/cloud_top_tex — NoiseTexture2D
-//                 FastNoiseLite seamless) + threshold များ
-//   cloud_colors/motion — တိမ်အရောင် + လေလျင် (TIME အခြေခံ — ပေါ့ပါး)
-//
-// Mobile perf — Sky radiance_size 64 (main.tscn) + noise texture 256² —
-// တိမ် motion က background render ထဲမှာသာ ဖြစ်သဖြင့် Android မှာ ပေါ့ပါးသည်
+// ချိတ်ဆက် — day_night.gd keyframe API အတိအကျ ထိန်းထား (uniform
+// နာမည်များ မပြောင်း) — back_color_top/bottom = zenith/horizon ·
+// cloud_color_bright/dark = lit/shade · sun_color = disc+tint ·
+// sun_glow_color.a = glow အား · hor_color_add = မိုးကုန်း အရောင်ထည့် —
+// night ကို zenith luminance ကနေ shader ထဲ တွက် (ည → ကြယ် + တိမ်မှိန်) —
+// နေ disc threshold = 1.0 − sun_size (day_night ss 0.001..0.004) —
+// ညဘက် disc = လ (day_night က LIGHT0_DIRECTION လထောင့် ပြောင်းသုံး) —
+// cloud_noise = assets/textures/sky/cloud_noise.png (day_night._ready
+// မှာ bind) — cubemap pass (ambient/reflection) မှာ တိမ်/ကြယ် ကျော် —
+// radiance ပေါ့ — main.tscn ရဲ့ cloud_hor_tex/cloud_top_tex params က
+// shader မှာ မလိုတော့ဘူး (ignored — ဘဲ့ဘဲ့) —
 // ==============================================================
 shader_type sky;
-
-#define USE_TOP_COVER 1
+render_mode use_debanding;
 
 group_uniforms background;
-	uniform vec4 back_color_top : source_color = vec4(0.12, 0.40, 0.66, 1.0);
-	uniform vec4 back_color_bottom : source_color = vec4(0.34, 0.75, 0.92, 1.0);
+	uniform vec4 back_color_top : source_color = vec4(0.20, 0.42, 0.82, 1.0);   // zenith
+	uniform vec4 back_color_bottom : source_color = vec4(0.68, 0.83, 0.95, 1.0); // horizon
+	uniform vec3 below_color : source_color = vec3(0.30, 0.42, 0.52);   // မိုးကုန်းအောက်
 
 group_uniforms sun;
-	uniform float sun_size : hint_range(0.0, 0.1, 0.0001) = 0.001;
-	uniform float sun_softness : hint_range(0.0, 1.0) = 0.1;
-	uniform float sun_glow_size : hint_range(0.0, 0.9) = 0.2;
-	uniform vec3 sun_color : source_color = vec3(1.0, 1.0, 1.0);
+	uniform float sun_size : hint_range(0.0, 0.1, 0.0001) = 0.001;   // disc = 1−sun_size
+	uniform float sun_softness : hint_range(0.0, 1.0) = 0.25;        // disc နား အပြော
+	uniform float sun_glow_size : hint_range(0.0, 0.9) = 0.2;        // glow ကျယ်
+	uniform vec3 sun_color : source_color = vec3(1.0, 0.95, 0.85);
 	uniform vec4 sun_glow_color : source_color = vec4(1.0, 1.0, 1.0, 0.15);
 
 group_uniforms horizon;
-	uniform float hor_height_min : hint_range(0.0, 0.8) = 0.05;
-	uniform float hor_height_max : hint_range(0.1, 0.9) = 0.2;
-	uniform vec4 hor_color_mix : source_color = vec4(1.0, 1.0, 1.0, 0.125);
-	uniform vec4 hor_color_add : source_color = vec4(1.0, 1.0, 1.0, 0.125);
+	uniform float hor_height_min : hint_range(0.0, 0.8) = 0.03;
+	uniform float hor_height_max : hint_range(0.05, 0.9) = 0.22;
+	uniform vec4 hor_color_mix : source_color = vec4(1.0, 1.0, 1.0, 0.0);
+	uniform vec4 hor_color_add : source_color = vec4(1.0, 1.0, 1.0, 0.25);
 
 group_uniforms cloud_shape;
-	uniform sampler2D cloud_hor_tex : repeat_enable; // horizon
-	uniform float cloud_hor_start : hint_range(0.1, 0.8) = 0.25;
-	uniform float cloud_hor_end : hint_range(0.2, 0.9) = 0.5;
-	uniform vec2 cloud_hor_scale = vec2(2.0, 2.0); // use integer values for U/X value
-
-#if USE_TOP_COVER
-	uniform sampler2D cloud_top_tex : repeat_enable; // top
-	uniform float cloud_top_start : hint_range(0.1, 0.8) = 0.6;
-	uniform float cloud_top_end : hint_range(0.2, 0.9) = 0.7;
-	uniform float cloud_top_scale = 0.5;
-#endif
-
-	uniform float clouds_power : hint_range(0.5, 10.0) = 3.0;
-
-	uniform float cloud_transtion_start : hint_range(0.1, 0.8) = 0.8;
-	uniform float cloud_transtion_end : hint_range(0.2, 0.9) = 0.9;
+	uniform sampler2D cloud_noise : filter_linear_mipmap, repeat_enable;
+	uniform float cloud_hor_start : hint_range(0.0, 1.0) = 0.30;   // cover စတင်
+	uniform float cloud_hor_end : hint_range(0.0, 1.0) = 0.46;     // cover ပြည့်
+	uniform float cloud_top_start : hint_range(0.0, 1.0) = 0.55;   // belly စတင်
+	uniform float cloud_top_end : hint_range(0.0, 1.0) = 0.68;
+	uniform float clouds_power : hint_range(0.5, 10.0) = 2.2;      // contrast
+	uniform float cloud_hor_scale = 1.0;                           // flat-plane uv scale
 
 group_uniforms cloud_colors;
-	uniform vec3 cloud_color_bright : source_color = vec3(1.0, 1.0, 1.0);
-	uniform vec3 cloud_color_dark : source_color = vec3(0.8, 0.9, 1.0);
+	uniform vec3 cloud_color_bright : source_color = vec3(1.0, 0.98, 0.95);  // lit
+	uniform vec3 cloud_color_dark : source_color = vec3(0.62, 0.68, 0.80);   // belly
 	uniform vec3 cloud_color_edges_mix : source_color = vec3(1.0, 1.0, 1.0);
-	uniform vec3 cloud_color_edges_add : source_color = vec3(1.0, 1.0, 1.0);
-	uniform float cloud_edges : hint_range(0.1, 1.0) = 0.9;
+	uniform vec3 cloud_color_edges_add : source_color = vec3(1.0, 1.0, 1.0); // rim add
+	uniform float cloud_edges : hint_range(0.1, 1.0) = 0.72;
 
 group_uniforms cloud_motion;
+	uniform float cloud_time = 0.0;   // day_night.gd တိုးပေး (GLES3 TIME quirk ရှောင်)
 	uniform float hor_speed = 0.1;
 	uniform float hor_layer0_speed_mult : hint_range(-1.0, 1.0) = 0.05;
 	uniform float hor_layer1_speed_mult : hint_range(-1.0, 1.0) = 0.10;
-#if USE_TOP_COVER
-	uniform float top_speed = 0.05;
-#endif
+	uniform float top_speed = 0.05;   // drift အားလုံး မြှောက်
 
-#if USE_TOP_COVER
-// taken from godotshaders :)
-vec2 rotate_uvs(vec2 uv, vec2 pivot, float angle)
-{
-	mat2 rotation = mat2(vec2(sin(angle), -cos(angle)),
-						vec2(cos(angle), sin(angle)));
-
-	uv -= pivot;
-	uv = uv * rotation;
-	uv += pivot;
-	return uv;
+float hash(vec3 p) {
+	p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+	p *= 17.0;
+	return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
 }
-#endif
 
-vec2 eyedir_to_cylindrical_uv_mapping(vec3 dir, vec2 scale) {
-    float u = -fract(((atan(dir.x, dir.z) + PI) / TAU) * scale.x);
-    float v = -dir.y * 0.5 * scale.y;
-	return vec2(u, v);
+float clouds_f(vec2 uv) {
+	float sp = hor_speed * top_speed * 40.0;
+	vec2 drift = vec2(cloud_time * sp * (1.0 + hor_layer0_speed_mult),
+		cloud_time * sp * 0.375);
+	float n = texture(cloud_noise, uv * 0.11 * cloud_hor_scale + drift).r * 0.6;
+	n += texture(cloud_noise, uv * 0.31 * cloud_hor_scale - drift * 1.7).r * 0.3;
+	n += texture(cloud_noise, uv * 0.93 * cloud_hor_scale + drift * 2.3).r * 0.1;
+	return n;
 }
 
 void sky() {
-	// get background color
-	vec4 background_color = mix(back_color_bottom, back_color_top, abs(EYEDIR.y));
-	vec3 sky_final = background_color.rgb;
+	vec3 d = normalize(EYEDIR);
+	float up = d.y;
+	float t = pow(clamp(up, 0.0, 1.0), 0.45);
+	vec3 col = mix(back_color_bottom.rgb, back_color_top.rgb, t);
+	col = mix(col, below_color, smoothstep(0.0, -0.25, up));
 
-	// sky or floor?
-	if (EYEDIR.y > 0.0) {
-		// the sun is easy to calculate thanks to the dot product between EYEDIR and LIGHT0_DIRECTION
-		float eye_dot = dot(EYEDIR, LIGHT0_DIRECTION);
-		float sun_dot = max(0.0, eye_dot);
-		float inv_sun_size = clamp(1.0 - sun_size, 0.0, 1.0);
-		float sun = smoothstep(inv_sun_size, inv_sun_size + (sun_size * sun_softness), sun_dot);
-		float sun_glow = smoothstep(inv_sun_size - sun_glow_size, inv_sun_size, sun_dot);
+	// night — zenith luminance ကနေ (ည sky မှောင် → ကြယ်/တိမ်မှိန်) —
+	float lum = dot(back_color_top.rgb, vec3(0.3, 0.55, 0.15));
+	float night = 1.0 - smoothstep(0.10, 0.28, lum);
 
-		// get top uvs
-#if USE_TOP_COVER
-		vec2 uv_top = vec2(EYEDIR.x, -EYEDIR.z);
-		uv_top = rotate_uvs(uv_top, vec2(0.0), TIME * 0.525 * top_speed);
-#endif
+	vec3 sun_dir = LIGHT0_DIRECTION;
+	float sd = dot(d, sun_dir);
+	// နေဘက် မိုးကုန်း glow — နေအနိမ့် ပိုပူ · sun_glow_color.a = အား —
+	float low = 1.0 - clamp(sun_dir.y * 2.5, 0.0, 1.0);
+	float ga = sun_glow_color.a;
+	col += sun_color * pow(max(sd, 0.0),
+		mix(64.0, 6.0, clamp(sun_glow_size * 3.0, 0.0, 1.0)))
+		* (0.25 + low * 0.6) * ga * 2.2 * (1.0 - night);
+	col += sun_color * pow(max(sd, 0.0), 64.0) * 0.6 * ga * (1.0 - night);
 
-		// get cylindrical uvs
-		vec2 uv_cyl_a = eyedir_to_cylindrical_uv_mapping(EYEDIR, cloud_hor_scale);
-		vec2 uv_cyl_b = uv_cyl_a;
-		uv_cyl_a.x += TIME * hor_layer0_speed_mult * hor_speed;
-		uv_cyl_b.x += TIME * hor_layer1_speed_mult * hor_speed;
+	if (!AT_CUBEMAP_PASS) {
+		// နေ disc — day_night sun_size (0.001..0.004) · ည = လ disc —
+		float disc_thr = 1.0 - sun_size;
+		float disc = smoothstep(disc_thr - 0.0002 - sun_softness * 0.0008,
+			disc_thr + 0.0002, sd);
+		col = mix(col, sun_color * 6.0, disc * mix(1.0, 0.5, night));
 
-		// sample top and cyl
-#if USE_TOP_COVER
-		float col_top_val = textureLod(cloud_top_tex, uv_top * cloud_top_scale, 0).r;
-		col_top_val = smoothstep(cloud_top_start, cloud_top_end, col_top_val);
-		vec4 col_top = vec4(1.0, 1.0, 1.0, col_top_val);
-#endif
+		// ကြယ် — hash အချက်အလက် · တောက်ခြင်း · night + up မြင့်မှ —
+		if (night > 0.01 && up > 0.0) {
+			vec3 cell = floor(d * 240.0);
+			float s = hash(cell);
+			float star = step(0.9965, s)
+				* smoothstep(0.9, 0.2, length(fract(d * 240.0) - 0.5) * 2.0);
+			star *= 0.6 + 0.4 * sin(cloud_time * (1.0 + s * 4.0) + s * 40.0);
+			col += vec3(star) * night * smoothstep(0.0, 0.25, up);
+		}
 
-		float cloud_hor_val_a = textureLod(cloud_hor_tex, uv_cyl_a, 0).r;
-		float cloud_hor_val_b = textureLod(cloud_hor_tex, uv_cyl_b, 0).r;
-		float cloud_hor_val = smoothstep(cloud_hor_start, cloud_hor_end, cloud_hor_val_a * cloud_hor_val_b);
-		vec4 col_cyl = vec4(1.0, 1.0, 1.0, cloud_hor_val);
-
-		// horizon or top?
-		float cloud_mix = smoothstep(cloud_transtion_start, cloud_transtion_end, abs(EYEDIR.y));
-#if USE_TOP_COVER
-		vec4 clouds = mix(col_cyl, col_top, cloud_mix);
-#else
-		vec4 clouds = mix(col_cyl, vec4(0.0), cloud_mix);
-#endif
-
-		// power clouds
-		clouds.a = pow(clouds.a, clouds_power);
-
-		// give cloud details
-		float cloud_detail_val = smoothstep(cloud_edges, 1.0, clouds.a);
-		clouds.rgb = mix(cloud_color_edges_mix, clouds.rgb, cloud_detail_val);
-		clouds.rgb += mix(cloud_color_edges_add, vec3(0.0), cloud_detail_val);
-
-		// cloud color based on sun direction
-		float cloud_color_val = (eye_dot + 1.0) * 0.5;
-		clouds.rgb = mix(clouds.rgb * cloud_color_bright, clouds.rgb * cloud_color_dark, cloud_color_val);
-
-		// change cloud color if the sun is just back
-		clouds.rgb = mix(clouds.rgb, cloud_color_bright, sun_glow);
-
-		// get horizon value
-		float horizon_val = smoothstep(hor_height_min, hor_height_max, EYEDIR.y);
-		float horizon_val_inv = clamp(1.0 - horizon_val, 0.0, 1.0);
-
-		// remove clouds in the horizon
-		clouds.rgb = mix(sky_final.rgb, clouds.rgb, horizon_val);
-
-		// draw the sun (over the ceil color)
-		sky_final.rgb += vec3(sun_color * sun);
-
-		// draw sun glow
-		sky_final += vec3(sun_glow_color.rgb) * sun_glow * sun_glow_color.a;
-
-		// mix clouds
-		sky_final = mix(sky_final, clouds.rgb, clouds.a);
-
-		// draw horizon color
-		sky_final.rgb = mix(sky_final.rgb, hor_color_mix.rgb, hor_color_mix.a * horizon_val_inv);
-		sky_final.rgb += hor_color_add.rgb * hor_color_add.a * horizon_val_inv;
+		// တိမ် — ခေါင်မိုးပေါ် flat layer · နေဘက် အနား တောက် · belly အမှောင် —
+		if (up > 0.0) {
+			vec2 uv = d.xz / (up + 0.08);
+			float c = clouds_f(uv);
+			c = pow(c, mix(1.0, 1.8, clamp(clouds_power * 0.25, 0.0, 0.6)));
+			float cover = smoothstep(cloud_hor_start, cloud_hor_end, c);
+			float thick = smoothstep(cloud_top_start, cloud_top_end, c);
+			float toward = clamp(sd * 0.5 + 0.5, 0.0, 1.0);
+			vec3 cc = mix(cloud_color_bright, cloud_color_dark, thick * 0.85);
+			cc += sun_color * pow(toward, 4.0) * (1.0 - thick) * 0.5
+				* (1.0 - night);
+			cc += cloud_color_edges_add.rgb * (1.0 - thick) * 0.55;
+			cc = mix(cc, cloud_color_edges_mix, smoothstep(cloud_edges, 1.0, cover) * 0.4);
+			cc = mix(cc, back_color_bottom.rgb * 0.9,
+				1.0 - smoothstep(0.0, 0.35, up));
+			cc *= mix(1.0, 0.75, night);
+			col = mix(col, cc, cover * smoothstep(0.0, 0.12, up) * 0.95);
+		}
 	}
 
-	// output final result
-	COLOR = sky_final;
+	// မိုးကုန်း haze (day_night hor_color_add — နေဝင် လျှောက်ရောင်) —
+	float hband = 1.0 - smoothstep(hor_height_min, hor_height_max, up);
+	col = mix(col, hor_color_mix.rgb, hor_color_mix.a * hband);
+	col += hor_color_add.rgb * hor_color_add.a * hband * (1.0 - night * 0.5);
+
+	COLOR = col;
 }

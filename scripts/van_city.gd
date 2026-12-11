@@ -83,6 +83,7 @@ var _mat: Dictionary = {}
 func _ready() -> void:
 	# v52 — old grid/park/plaza/wall builders အားလုံး dead code (အောက်)
 	_make_materials()
+	_make_terrain_material()   # v55 — terrain paint shader
 	_build_ground_v52()
 	_build_roads_v52()
 	_build_zones_v53()   # v53 — Step ④ zones & props (GLB dress-up)
@@ -97,7 +98,8 @@ func _build_ground_v52() -> void:
 	g.name = "Ground"
 	add_child(g)
 	# outer 300×300 — wall အပြင် မှိုင်းမနေရ (world ground ပေါ် ထပ်)
-	_slab(g, "OuterGrass", 0, 0, 300, 300, 0.015, _mat["park"], false)
+	_slab(g, "OuterGrass", 0, 0, 300, 300, 0.015, _mat["terrain"],
+		false)   # v55 — terrain shader
 	# inner 140×140 Cozy Grass — single flat collider (top y=0.03)
 	var sb := StaticBody3D.new()
 	sb.name = "TownFloor"
@@ -109,7 +111,8 @@ func _build_ground_v52() -> void:
 	cs.position = Vector3(0, -0.07, 0)   # top = 0.03 — လမ်းအားလုံး flat
 	sb.add_child(cs)
 	g.add_child(sb)
-	_slab(g, "InnerGrass", 0, 0, 140, 140, 0.03, _mat["grass"], false)
+	_slab(g, "InnerGrass", 0, 0, 140, 140, 0.03, _mat["terrain"],
+		false)   # v55 — terrain shader
 
 # v53.2 — quarter-disc arc corner (procedural) — ASPHALT အတူ · top
 # flush · handedness မရှိ (ထောင့် ၄ လုံး) · kit-curve margins ပြဿနာ မရှိ ·
@@ -773,7 +776,7 @@ func _build_hills(z: Node3D) -> void:
 	var mi := MeshInstance3D.new()
 	mi.name = "HillMesh"
 	mi.mesh = mesh
-	mi.material_override = _mat["grass"]   # world triplanar — slope လည်း
+	mi.material_override = _mat["terrain"]   # v55 — painted terrain
 	mi.set_meta("tris", n * n * 2)
 	var body := StaticBody3D.new()
 	body.name = "HillBody"
@@ -972,6 +975,27 @@ func _std_tex(path: String, tscale: float) -> StandardMaterial3D:
 	# texture_repeat default = true — repeat ဖြစ်ပြီးသား
 	m.roughness = 0.95
 	return m
+
+# ================= terrain paint material (v55) =================
+# terrain_cozy.gdshader — paint_map (R=sand · G=road · B=forest · A=dry)
+# + rock/path/noise/detail textures — HillMesh + InnerGrass + OuterGrass
+# ၃ ခုပေါ် — မြေပြင် painted island style (texture အစား shader paint) —
+func _make_terrain_material() -> void:
+	var sh := load("res://shaders/terrain_cozy.gdshader") as Shader
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("paint_map",
+		load("res://assets/textures/ground/paint_map.png"))
+	m.set_shader_parameter("rock_tex",
+		load("res://assets/textures/ground/rock_tex.png"))
+	m.set_shader_parameter("path_tex",
+		load("res://assets/textures/ground/path_tex.png"))
+	m.set_shader_parameter("noise_tex",
+		load("res://assets/textures/ground/noise_tex.png"))
+	m.set_shader_parameter("detail_tex",
+		load("res://assets/textures/ground/detail_tex.png"))
+	m.set_shader_parameter("island_size", 600.0)
+	_mat["terrain"] = m
 
 func _make_materials() -> void:
 	_mat["grass"] = _std_tex(

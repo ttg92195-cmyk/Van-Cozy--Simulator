@@ -128,6 +128,10 @@ func _ready() -> void:
 		_env = we.environment
 		if _env.sky != null and _env.sky.sky_material is ShaderMaterial:
 			_mat = _env.sky.sky_material
+			# v55 — painted sky — cloud_noise texture bind —
+			if _mat.get_shader_parameter("cloud_noise") == null:
+				_mat.set_shader_parameter("cloud_noise",
+					load("res://assets/textures/sky/cloud_noise.png"))
 	_sun = get_node_or_null("../Sun")
 	show_debug_ui = show_debug_ui and OS.is_debug_build()
 	if show_debug_ui:
@@ -138,6 +142,10 @@ func _process(delta: float) -> void:
 	if not paused:
 		time_of_day = wrapf(time_of_day + delta * hours_per_sec, 0.0, 24.0)
 		_apply()
+	# v55 — painted sky cloud drift (GLES3 sky TIME quirk → uniform) —
+	if _mat != null:
+		_mat.set_shader_parameter("cloud_time",
+			float(Time.get_ticks_msec()) * 0.001)
 	if _dbg_time != null:
 		_update_dbg_label()
 

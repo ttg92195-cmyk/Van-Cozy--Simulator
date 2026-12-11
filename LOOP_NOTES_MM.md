@@ -1311,3 +1311,33 @@ cozy/stylized ဖြစ်အောင် လိုချင် · model 100-200
   ② `_std_tex(path, tscale)` — material helper (2 args · res:// full
   path · triplanar) — texture loader မဟုတ် ③ cwd reset ဖြစ်တတ် —
   godot command တိုင်း absolute --path
+
+## v55 — Terrain Shader + Sky Shader (2026-12-11)
+
+**Done** — Brother ပေးထားတဲ့ Terrain + Sky shaders နှစ်ခုစလုံး ဂိမ်းထဲ
+တပ်ဆင်ပြီး — runner ALL PASS · tri 710,441 (မပြောင်းလဲ) —
+- **terrain_cozy.gdshader** (အသစ်) — painted ground — အစိမ်းနှစ်မျိုး
+  drift · နေကြော မြက်ခြောက် patch · တောအောက်မြေ (hill corners) ·
+  မြေကြမ်း/ကျောက်ဖျင် လမ်း · တောင်စောင်း ကျောက် — **paint_map.png
+  2048²** (R=sand · G=road · B=forest · A=dry) — van_city road geometry
+  အတိအကျ paint (loop ±45 · roundabout r7.5..15 · connectors · gates ·
+  T3 link · dirt paths) + rock/path/noise/detail textures (tileable ×4)
+  — HillMesh + InnerGrass + OuterGrass ၃ ခုပေါ် (coplanar → shader တူ
+  z-fight မြင်မရ) — water Town 1 အပြင် ဖြစ်သဖြင့် height-sand ဖယ် —
+  paint.r သုံး —
+- **anime_sky.gdshader** (ရေးသစ် — user painted sky algorithm) —
+  zenith→horizon gradient · နေ disc + ကျယ် glow · layered drifting
+  clouds (နေဘက် အနား တောက် · belly အမှောင်) · ည ကြယ် twinkle · လ disc —
+  **day_night.gd uniform API မပြောင်း** (back_color_top/bottom ·
+  cloud_color_bright/dark · sun_color · sun_size · glow.a ·
+  hor_color_add) — night ကို zenith luminance က တွက် — cloud_noise.png
+  bind (day_night._ready) · **cloud_time uniform** — GLES3 sky
+  fragment မှာ helper function ထဲ TIME compile မဖြစ် (`time undeclared`
+  quirk) → day_night._process က ticks တိုးပေး —
+- **Shots verify** — t55_aerial (painted terrain + sand) · t55_westgate
+  (day sky clouds + gate sand) · t55_hills (forest floor bands ·
+  top-down dark olive) · t55_night (ကြယ် + တိမ် + လ) —
+- **⚠ သင်ခန်းစာ** — ① GLES3 sky helper ထဲ TIME → uniform တိုးပေးပြင် ·
+  ② headless runner မှာ sky shader compile error မပေါ် (render မှာပေါ်)
+  — shot log မှာ စစ် ③ paint R blobs — dirt path G mask က ဖုံး (G>40
+  mask) — gate ဝန်းရံ sand အတွက် A channel သုံးလို့ ရသည် —
